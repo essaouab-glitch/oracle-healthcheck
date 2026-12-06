@@ -1,0 +1,30 @@
+# Python environment and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Secrets (never commit real credentials)
+.env
+!.env.example
+
+# Application runtime logs (evidence logs are kept in evidence/)
+logs/
+
+# LaTeX temporary files
+main.log
+*.aux
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Private working notebook (not published)
+docs/project_notes.txt
