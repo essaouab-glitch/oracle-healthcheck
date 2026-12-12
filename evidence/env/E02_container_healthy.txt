@@ -1,0 +1,5 @@
+Sat Dec 12 11:30:56 UTC 2026
+NAMES         STATUS
+oracle-free   Up 3 minutes (healthy)
+health=healthy restart=no mounts=0
+container-registry.oracle.com/database/free@sha256:f5a1791bf5628fd1a97e07584ff5ac5537da5021c23e70f5083f48c8fcd6476e

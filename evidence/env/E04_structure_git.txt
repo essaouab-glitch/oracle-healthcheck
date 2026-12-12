@@ -1,0 +1,39 @@
+Sat Dec 12 11:41:14 UTC 2026
+PROJECT_STATUS.md
+docs/decisions-log.md
+docs/evidence/E02_container_healthy.png
+docs/indicators.md
+docs/traceability.md
+evidence/env/E01_versions.txt
+evidence/env/E02_container_healthy.txt
+evidence/env/E03_oracle_instance.txt
+evidence/env/E04_structure_git.txt
+sql/setup/01_create_users.sql
+sql/setup/02_verify_users.sql
+sql/setup/99_drop_users.sql
+.gitignore
+config/.gitkeep
+docs/evidence/.gitkeep
+docs/figures/.gitkeep
+evidence/.gitkeep
+incidents/.gitkeep
+requirements.txt
+sql/checks/.gitkeep
+sql/setup/.gitkeep
+sql/setup/00_precheck.sql
+src/healthcheck/.gitkeep
+tests/integration/.gitkeep
+tests/unit/.gitkeep
+312a2c7 chore(setup): keep a single read-only precheck script
+bb7d46f chore: add read-only Oracle precheck script
+e4e0187 chore: initial project structure, .gitignore and pinned requirements
+ M .gitignore
+?? PROJECT_STATUS.md
+?? docs/decisions-log.md
+?? docs/evidence/E02_container_healthy.png
+?? docs/indicators.md
+?? docs/traceability.md
+?? evidence/env/
+?? sql/setup/01_create_users.sql
+?? sql/setup/02_verify_users.sql
+?? sql/setup/99_drop_users.sql

@@ -1,0 +1,6 @@
+Sat Dec 12 11:26:04 UTC 2026
+PRETTY_NAME="Ubuntu 24.04.3 LTS"
+Python 3.12.3
+git version 2.43.0
+Docker client 28.5.1 / server 28.5.1
+oracledb 26.2.0
