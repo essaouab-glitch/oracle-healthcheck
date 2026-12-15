@@ -53,7 +53,7 @@ END;
 ACCEPT confirm_pdb CHAR PROMPT 'Type the PDB name shown above to continue: '
 
 BEGIN
-  IF NVL(UPPER('&confirm_pdb'), '(none)') <> UPPER(SYS_CONTEXT('USERENV', 'CON_NAME')) THEN
+  IF NVL(UPPER(q'~&confirm_pdb~'), '(none)') <> UPPER(SYS_CONTEXT('USERENV', 'CON_NAME')) THEN
     RAISE_APPLICATION_ERROR(-20004, 'Confirmation does not match the PDB name.');
   END IF;
 END;
