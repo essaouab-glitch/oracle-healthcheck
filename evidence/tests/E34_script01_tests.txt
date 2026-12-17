@@ -1,0 +1,271 @@
+siham_essaouab@DESKTOP-P2NJOG3:~/oracle-healthcheck$ docker exec -it oracle-free sqlplus / as sysdba
+
+SQL*Plus: Release 23.26.4.0.0 - Production on Tue Dec 15 12:18:50 2026
+Version 23.26.4.0.0
+
+Copyright (c) 1982, 2026, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+
+SQL> SHOW CON_NAME
+
+CON_NAME
+------------------------------
+CDB$ROOT
+SQL> @/tmp/01_create_monitor_profile.sql
+Password lifetime in days [180]:
+DECLARE
+*
+ERROR at line 1:
+ORA-20001: Connect to a user-created PDB first.
+ORA-06512: at line 9
+
+
+Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+siham_essaouab@DESKTOP-P2NJOG3:~/oracle-healthcheck$
+
+=== Test 2 - lifetime 0 in FREEPDB1 - 2026-12-15 22:08 UTC ===
+Script  : /tmp/01_create_monitor_profile.sql
+SHA-256 : 79ff964bf7ef467b92be38066e49b00e759359dc3ae4725380d94776eeb38171
+Content : same as git commit afdbbf4
+Expected: ORA-20003, script stops, nothing created
+Result  : as expected (terminal output below)
+
+
+siham_essaouab@DESKTOP-P2NJOG3:~/oracle-healthcheck$ docker exec -it oracle-free sqlplus / as sysdba
+
+SQL*Plus: Release 23.26.4.0.0 - Production on Tue Dec 15 22:08:00 2026
+Version 23.26.4.0.0
+
+Copyright (c) 1982, 2026, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+
+SQL> ALTER SESSION SET CONTAINER = FREEPDB1;
+
+Session altered.
+
+SQL> SHOW CON_NAME
+
+CON_NAME
+------------------------------
+FREEPDB1
+SQL> @/tmp/01_create_monitor_profile.sql
+Password lifetime in days [180]: 0
+DECLARE
+*
+ERROR at line 1:
+ORA-20003: Lifetime must be an integer from 1 to 365.
+ORA-06512: at line 12
+
+
+Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+siham_essaouab@DESKTOP-P2NJOG3:~/oracle-healthcheck$
+
+=== Test 3 - wrong confirmation answer with an apostrophe, in FREEPDB1 - 2026-12-15 22:24 UTC ===
+Script  : /tmp/01_create_monitor_profile.sql
+SHA-256 : 79ff964bf7ef467b92be38066e49b00e759359dc3ae4725380d94776eeb38171
+Content : same as git commit afdbbf4
+Typed   : lifetime = Enter (default 180); confirmation = NON'X
+Expected: the script stops at the confirmation check, nothing created
+Result  : as expected (terminal output below)
+
+siham_essaouab@DESKTOP-P2NJOG3:~/oracle-healthcheck$ docker exec -it oracle-free sqlplus / as sysdba
+
+SQL*Plus: Release 23.26.4.0.0 - Production on Tue Dec 15 22:24:52 2026
+Version 23.26.4.0.0
+
+Copyright (c) 1982, 2026, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+
+SQL> ALTER SESSION SET CONTAINER = FREEPDB1;
+
+Session altered.
+
+SQL> SHOW CON_NAME
+
+CON_NAME
+------------------------------
+FREEPDB1
+SQL> @/tmp/01_create_monitor_profile.sql
+Password lifetime in days [180]:
+Target PDB: FREEPDB1
+
+PL/SQL procedure successfully completed.
+
+Type the PDB name shown above to continue: NON'X
+BEGIN
+*
+ERROR at line 1:
+ORA-20004: Confirmation does not match the PDB name.
+ORA-06512: at line 3
+
+
+Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+siham_essaouab@DESKTOP-P2NJOG3:~/oracle-healthcheck$ 
+
+=== Test 4 - normal run: create the monitor profile in FREEPDB1 - 2026-12-16 00:14 UTC ===
+Script  : /tmp/01_create_monitor_profile.sql
+SHA-256 : 79ff964bf7ef467b92be38066e49b00e759359dc3ae4725380d94776eeb38171
+Content : same as git commit afdbbf4
+Typed   : lifetime = Enter (default 180); confirmation = FREEPDB1
+Before  : profile count was 0
+Expected: profile created with 5 limits, exit code 0, other limits DEFAULT
+Result  : as expected (terminal output below: the run, the exit code, then the check)
+
+siham_essaouab@DESKTOP-P2NJOG3:~/oracle-healthcheck$ docker exec -it oracle-free sqlplus / as sysdba
+
+SQL*Plus: Release 23.26.4.0.0 - Production on Wed Dec 16 00:14:37 2026
+Version 23.26.4.0.0
+
+Copyright (c) 1982, 2026, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+
+SQL> ALTER SESSION SET CONTAINER = FREEPDB1;
+
+Session altered.
+
+SQL> SHOW CON_NAME
+
+CON_NAME
+------------------------------
+FREEPDB1
+SQL> SELECT COUNT(*) AS PROFILE_COUNT FROM DBA_PROFILES WHERE PROFILE = 'HC_MONITOR_PROFILE';
+
+PROFILE_COUNT
+-------------
+            0
+
+SQL> @/tmp/01_create_monitor_profile.sql
+Password lifetime in days [180]:
+Target PDB: FREEPDB1
+
+PL/SQL procedure successfully completed.
+
+Type the PDB name shown above to continue: FREEPDB1
+
+PL/SQL procedure successfully completed.
+
+
+Profile created.
+
+
+PL/SQL procedure successfully completed.
+
+Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+siham_essaouab@DESKTOP-P2NJOG3:~/oracle-healthcheck$ echo $?
+0
+siham_essaouab@DESKTOP-P2NJOG3:~/oracle-healthcheck$ docker exec -it oracle-free sqlplus / as sysdba
+
+SQL*Plus: Release 23.26.4.0.0 - Production on Wed Dec 16 00:19:07 2026
+Version 23.26.4.0.0
+
+Copyright (c) 1982, 2026, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+
+SQL> ALTER SESSION SET CONTAINER = FREEPDB1;
+
+Session altered.
+
+SQL> SET LINESIZE 100
+SQL> COLUMN RESOURCE_NAME FORMAT A28
+SQL> COLUMN LIMIT FORMAT A20
+SQL> SELECT RESOURCE_NAME, LIMIT FROM DBA_PROFILES WHERE PROFILE = 'HC_MONITOR_PROFILE' ORDER BY RESOURCE_NAME;
+
+RESOURCE_NAME                LIMIT
+---------------------------- --------------------
+COMPOSITE_LIMIT              DEFAULT
+CONNECT_TIME                 DEFAULT
+CPU_PER_CALL                 DEFAULT
+CPU_PER_SESSION              DEFAULT
+FAILED_LOGIN_ATTEMPTS        20
+IDLE_TIME                    DEFAULT
+INACTIVE_ACCOUNT_TIME        DEFAULT
+LOGICAL_READS_PER_CALL       DEFAULT
+LOGICAL_READS_PER_SESSION    DEFAULT
+PASSWORD_GRACE_TIME          14
+PASSWORD_LIFE_TIME           180
+
+RESOURCE_NAME                LIMIT
+---------------------------- --------------------
+PASSWORD_LOCK_TIME           1
+PASSWORD_REUSE_MAX           DEFAULT
+PASSWORD_REUSE_TIME          DEFAULT
+PASSWORD_ROLLOVER_TIME       DEFAULT
+PASSWORD_VERIFY_FUNCTION     DEFAULT
+PRIVATE_SGA                  DEFAULT
+SESSIONS_PER_USER            10
+
+18 rows selected.
+
+SQL> EXIT
+Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+siham_essaouab@DESKTOP-P2NJOG3:~/oracle-healthcheck$ code evidence/tests/E34_script01_tests.txt
+siham_essaouab@DESKTOP-P2NJOG3:~/oracle-healthcheck$
+
+=== Test 5 - rerun with the profile already present, in FREEPDB1 - 2026-12-16 02:18 UTC ===
+Script  : /tmp/01_create_monitor_profile.sql
+SHA-256 : 79ff964bf7ef467b92be38066e49b00e759359dc3ae4725380d94776eeb38171
+Content : same as git commit afdbbf4
+Typed   : lifetime = Enter (default 180)
+Before  : the profile was created by test 4
+Expected: the script stops at the first check block, nothing created, shell exit code not zero
+Result  : as expected (terminal output below, then the exit code)
+
+siham_essaouab@DESKTOP-P2NJOG3:~/oracle-healthcheck$ docker exec -it oracle-free sqlplus / as sysdba
+
+SQL*Plus: Release 23.26.4.0.0 - Production on Wed Dec 16 02:18:55 2026
+Version 23.26.4.0.0
+
+Copyright (c) 1982, 2026, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+
+SQL> ALTER SESSION SET CONTAINER = FREEPDB1;
+
+Session altered.
+
+SQL> SHOW CON_NAME
+
+CON_NAME
+------------------------------
+FREEPDB1
+SQL> @/tmp/01_create_monitor_profile.sql
+Password lifetime in days [180]:
+DECLARE
+*
+ERROR at line 1:
+ORA-20012: Profile HC_MONITOR_PROFILE already exists.
+ORA-06512: at line 17
+
+
+Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+siham_essaouab@DESKTOP-P2NJOG3:~/oracle-healthcheck$ echo $?
+1

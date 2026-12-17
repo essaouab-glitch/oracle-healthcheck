@@ -1,0 +1,204 @@
+SQL> CREATE USER HC_TRIAL
+NO AUTHENTICATION
+PROFILE HC_TRIAL_PROFILE
+READ ONLY;  2    3    4
+CREATE USER HC_TRIAL
+*
+ERROR at line 1:
+ORA-02380: profile HC_TRIAL_PROFILE does not exist
+Help: https://docs.oracle.com/error-help/db/ora-02380/
+
+
+SQL> CREATE PROFILE HC_TRIAL_PROFILE LIMIT
+    SESSIONS_PER_USER 10
+    PASSWORD_LIFE_TIME 180
+    PASSWORD_GRACE_TIME 14
+    FAILED_LOGIN_ATTEMPTS 20
+    PASSWORD_LOCK_TIME 1;  2    3    4    5    6
+
+Profile created.
+
+SQL> CREATE USER HC_TRIAL
+NO AUTHENTI  2  CATION
+PROFILE H  3  C_TRIAL_PROFILE
+  4  READ ONLY;
+
+User created.
+
+SQL> SELECT USERNAME,
+       AUTHENTI  2  CATION_TYPE,
+     3      ACCOUNT_STATUS,
+       PROFI  4  LE,
+       READ_ONLY
+FROM DBA_USERS
+WHERE USERNAME = 'HC_TRIAL';  5    6    7
+
+USERNAME
+--------------------------------------------------------------------------------
+AUTHENTI ACCOUNT_STATUS
+-------- --------------------------------
+PROFILE
+--------------------------------------------------------------------------------
+REA
+---
+HC_TRIAL
+NONE     OPEN
+HC_TRIAL_PROFILE
+YES
+
+
+SQL> PASSWORD HC_TRIAL
+Changing password for HC_TRIAL
+New password:
+Retype new password:
+Password changed
+SQL> SELECT USERNAME, AUTHENTICATION_TYPE, READ_ONLY
+FROM DBA_USERS
+W  2    3  HERE USERNAME = 'HC_TRIAL';
+
+USERNAME
+--------------------------------------------------------------------------------
+AUTHENTI REA
+-------- ---
+HC_TRIAL
+PASSWORD YES
+
+
+SQL> GRANT CREATE SESSION TO HC_TRIAL;
+
+Grant succeeded.
+
+SQL> EXIT;
+Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+siham_essaouab@DESKTOP-P2NJOG3:~/oracle-healthcheck$ docker exec -it oracle-free sqlplus HC_TRIAL@//localhost:1521/FREEPDB1
+
+SQL*Plus: Release 23.26.4.0.0 - Production on Tue Dec 15 10:06:46 2026
+Version 23.26.4.0.0
+
+Copyright (c) 1982, 2026, Oracle.  All rights reserved.
+
+Enter password:
+
+Connected to:
+Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+
+SQL> SHOW USER;
+SHOW USER is "HC_TRIAL"
+SQL> CON_NAME;
+
+CON_NAME
+------------------------------
+FREEPDB1
+SQL> SELECT 1 AS TEST_READ FROM DUAL;
+
+ TEST_READ
+----------
+         1
+
+SQL> EXIT;
+Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+siham_essaouab@DESKTOP-P2NJOG3:~/oracle-healthcheck$ docker exec -it oracle-free sqlplus / as sysdba
+
+SQL*Plus: Release 23.26.4.0.0 - Production on Tue Dec 15 10:09:01 2026
+Version 23.26.4.0.0
+
+Copyright (c) 1982, 2026, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+
+SQL> ALTER SESSION SET CONTAINER = FREEPDB1;
+
+Session altered.
+
+SQL> GRANT CREATE TABLE TO HC_TRIAL;
+
+Grant succeeded.
+
+SQL> SELECT USERNAME, DEFAULT_TABLESPACE
+FROM DBA_USERS
+WHERE USERNAME = 'HC_TRIAL';  2    3
+
+USERNAME
+--------------------------------------------------------------------------------
+DEFAULT_TABLESPACE
+------------------------------
+HC_TRIAL
+USERS
+
+
+SQL> ALTER USER HC_TRIAL QUOTA 1M ON USERS;
+
+User altered.
+
+SQL> EXIT;
+Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+siham_essaouab@DESKTOP-P2NJOG3:~/oracle-healthcheck$ docker exec -it oracle-free sqlplus HC_TRIAL@//localhost:1521/FREEPDB1
+
+SQL*Plus: Release 23.26.4.0.0 - Production on Tue Dec 15 10:12:09 2026
+Version 23.26.4.0.0
+
+Copyright (c) 1982, 2026, Oracle.  All rights reserved.
+
+Enter password:
+Last Successful login time: Tue Dec 15 2026 10:06:53 +00:00
+
+Connected to:
+Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+
+SQL> CREATE TABLE HC_TRIAL_WRITE_TEST (
+    ID NUMBER
+);  2    3
+CREATE TABLE HC_TRIAL_WRITE_TEST (
+*
+ERROR at line 1:
+ORA-28194: Can perform read operations only
+Help: https://docs.oracle.com/error-help/db/ora-28194/
+
+
+SQL> EXIT;
+Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+siham_essaouab@DESKTOP-P2NJOG3:~/oracle-healthcheck$ docker exec -it oracle-free sqlplus / as sysdba
+
+SQL*Plus: Release 23.26.4.0.0 - Production on Tue Dec 15 10:21:25 2026
+Version 23.26.4.0.0
+
+Copyright (c) 1982, 2026, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+
+SQL> ALTER SESSION SET CONTAINER = FREEPDB1;
+DROP USER HC_TRIAL;
+DROP PROFILE HC_TRIAL_PROFILE;
+SELECT (SELECT COUNT(*) FROM dba_users WHERE username LIKE 'HC%') AS users_hc,
+       (SELECT COUNT(*) FROM dba_profiles WHERE profile LIKE 'HC%') AS
+Session altered.
+
+SQL>  profiles_hc
+  FROM dual;
+EXIT
+
+User dropped.
+
+SQL>
+Profile dropped.
+
+SQL>   2    3
+  USERS_HC PROFILES_HC
+---------- -----------
+         0           0
+
+SQL> Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+siham_essaouab@DESKTOP-P2NJOG3:~/oracle-healthcheck$

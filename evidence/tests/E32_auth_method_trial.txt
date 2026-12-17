@@ -1,0 +1,96 @@
+SQL> SELECT SYS_CONTEXT('USERENV','CON_NAME') AS pdb, (SELECT COUNT(*) FROM dba_users WHERE username LIKE 'HC%') AS comptes_hc, (SELECT COUNT(*) FROM dba_profiles WHERE profile LIKE 'HC%') AS lignes_profils_hc FROM dual;
+
+PDB
+--------------------------------------------------------------------------------
+COMPTES_HC LIGNES_PROFILS_HC
+---------- -----------------
+FREEPDB1
+         0                 0
+
+
+SQL> CREATE PROFILE HC_TRIAL_PROFILE LIMIT SESSIONS_PER_USER 10 PASSWORD_LIFE_TIME 180 PASSWORD_GRACE_TIME 14 FAILED_LOGIN_ATTEMPTS 20 PASSWORD_LOCK_TIME 1;
+
+Profile created.
+
+SQL> CREATE USER HC_TRIAL NO AUTHENTICATION PROFILE HC_TRIAL_PROFILE;
+
+User created.
+
+SQL> PASSWORD HC_TRIAL
+Changing password for HC_TRIAL
+New password:
+Retype new password:
+Password changed
+SQL> SELECT username, authentication_type, account_status FROM dba_users WHERE username = 'HC_TRIAL';
+
+USERNAME
+--------------------------------------------------------------------------------
+AUTHENTI ACCOUNT_STATUS
+-------- --------------------------------
+HC_TRIAL
+PASSWORD OPEN
+
+
+SQL> GRANT CREATE SESSION TO HC_TRIAL;
+
+Grant succeeded.
+
+SQL> CONNECT HC_TRIAL@//localhost:1521/FREEPDB1
+SP2-0306: Invalid option.
+Help: https://docs.oracle.com/error-help/db/sp2-0306/
+Usage: CONN[ECT] [{logon|/|proxy} [AS {SYSDBA|SYSOPER|SYSASM|SYSBACKUP|SYSDG|SYSKM|SYSRAC}] [edition=value]]
+where <logon> ::= <username>[/<password>][@<connect_identifier>]
+      <proxy> ::= <proxyuser>[<username>][/<password>][@<connect_identifier>]
+SQL> EXIT
+Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+siham_essaouab@DESKTOP-P2NJOG3:/mnt/c/Users/RPC$ docker exec -it oracle-free sqlplus HC_TRIAL@//localhost:1521/FREEPDB1
+
+SQL*Plus: Release 23.26.4.0.0 - Production on Mon Dec 14 22:59:25 2026
+Version 23.26.4.0.0
+
+Copyright (c) 1982, 2026, Oracle.  All rights reserved.
+
+Enter password:
+
+Connected to:
+Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+
+SQL> SHOW USER
+USER is "HC_TRIAL"
+SQL> EXIT
+Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+siham_essaouab@DESKTOP-P2NJOG3:/mnt/c/Users/RPC$ docker exec -it oracle-free sqlplus / as sysdba
+
+SQL*Plus: Release 23.26.4.0.0 - Production on Mon Dec 14 23:01:06 2026
+Version 23.26.4.0.0
+
+Copyright (c) 1982, 2026, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+
+SQL> ALTER SESSION SET CONTAINER = FREEPDB1;
+
+Session altered.
+
+SQL> DROP USER HC_TRIAL;
+
+User dropped.
+
+SQL> DROP PROFILE HC_TRIAL_PROFILE;
+
+Profile dropped.
+
+SQL> SELECT SYS_CONTEXT('USERENV','CON_NAME') AS pdb, (SELECT COUNT(*) FROM dba_users WHERE username LIKE 'HC%') AS comptes_hc, (SELECT COUNT(*) FROM dba_profiles WHERE profile LIKE 'HC%') AS lignes_profils_hc FROM dual;
+
+PDB
+--------------------------------------------------------------------------------
+COMPTES_HC LIGNES_PROFILS_HC
+---------- -----------------
+FREEPDB1
+         0                 0

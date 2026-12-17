@@ -1,0 +1,173 @@
+=== Script 02 tests A - copy, wrong container, empty confirmation - 2026-12-16 03:31 UTC ===
+Script   : /tmp/02_create_monitor_user.sql
+SHA-256  : 7cf2c7e85def9a3666cac041e4ce9cfca7416481a4dd716ce91e7b5a29ca11b3
+Content  : working copy after the corrections, not yet committed (committed version: d780dd5)
+Test 02-1: run in the root container; expected: stop at the first check, exit code not zero
+Test 02-2: run in FREEPDB1 with an empty confirmation; expected: stop at the confirmation check, nothing created, exit code not zero
+Result   : as expected (terminal output below)
+
+siham_essaouab@DESKTOP-P2NJOG3:~/oracle-healthcheck$ cd ~/oracle-healthcheck
+siham_essaouab@DESKTOP-P2NJOG3:~/oracle-healthcheck$ docker cp sql/setup/02_create_monitor_user.sql oracle-free:/tmp/02_create_monitor_user.sql
+Successfully copied 5.63kB to oracle-free:/tmp/02_create_monitor_user.sql
+siham_essaouab@DESKTOP-P2NJOG3:~/oracle-healthcheck$ sha256sum sql/setup/02_create_monitor_user.sql
+7cf2c7e85def9a3666cac041e4ce9cfca7416481a4dd716ce91e7b5a29ca11b3  sql/setup/02_create_monitor_user.sql
+siham_essaouab@DESKTOP-P2NJOG3:~/oracle-healthcheck$ sha256sum sql/setup/02_create_monitor_user.sql
+7cf2c7e85def9a3666cac041e4ce9cfca7416481a4dd716ce91e7b5a29ca11b3  sql/setup/02_create_monitor_user.sql
+siham_essaouab@DESKTOP-P2NJOG3:~/oracle-healthcheck$ docker exec oracle-free sha256sum /tmp/02_create_monitor_user.sql
+7cf2c7e85def9a3666cac041e4ce9cfca7416481a4dd716ce91e7b5a29ca11b3  /tmp/02_create_monitor_user.sql
+siham_essaouab@DESKTOP-P2NJOG3:~/oracle-healthcheck$ docker exec oracle-free grep -c "q'~&confirm_pdb~'" /tmp/02_create_monitor_user.sql
+1
+siham_essaouab@DESKTOP-P2NJOG3:~/oracle-healthcheck$ docker exec -it oracle-free sqlplus / as sysdba
+
+SQL*Plus: Release 23.26.4.0.0 - Production on Wed Dec 16 03:31:08 2026
+Version 23.26.4.0.0
+
+Copyright (c) 1982, 2026, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+
+SQL> SHOW CON_NAME
+
+CON_NAME
+------------------------------
+CDB$ROOT
+SQL> @/tmp/02_create_monitor_user.sql
+DECLARE
+*
+ERROR at line 1:
+ORA-20001: Connect to a user-created PDB first.
+ORA-06512: at line 7
+
+
+Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+siham_essaouab@DESKTOP-P2NJOG3:~/oracle-healthcheck$ echo $?
+1
+siham_essaouab@DESKTOP-P2NJOG3:~/oracle-healthcheck$ docker exec -it oracle-free sqlplus / as sysdba
+
+SQL*Plus: Release 23.26.4.0.0 - Production on Wed Dec 16 03:32:04 2026
+Version 23.26.4.0.0
+
+Copyright (c) 1982, 2026, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+
+SQL> ALTER SESSION SET CONTAINER = FREEPDB1;
+
+Session altered.
+
+SQL> SHOW CON_NAME
+
+CON_NAME
+------------------------------
+FREEPDB1
+SQL> @/tmp/02_create_monitor_user.sql
+Target PDB: FREEPDB1
+
+PL/SQL procedure successfully completed.
+
+Type the PDB name shown above to continue:
+BEGIN
+*
+ERROR at line 1:
+ORA-20004: Confirmation does not match the PDB name.
+ORA-06512: at line 3
+
+
+Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+siham_essaouab@DESKTOP-P2NJOG3:~/oracle-healthcheck$ echo $?
+1
+
+=== Script 02 test B - real creation of the monitor account in FREEPDB1 - 2026-12-16 05:20 UTC ===
+Script  : /tmp/02_create_monitor_user.sql
+SHA-256 : 7cf2c7e85def9a3666cac041e4ce9cfca7416481a4dd716ce91e7b5a29ca11b3
+Typed   : confirmation = FREEPDB1; password typed twice at the hidden prompts (never displayed, never stored)
+Before  : the user count was 0
+Expected: account created, READ ONLY, profile HC_MONITOR_PROFILE, status OPEN, authentication PASSWORD, exit code 0
+Result  : as expected (terminal output below: before-check, creation, exit code, after-check)
+
+siham_essaouab@DESKTOP-P2NJOG3:~/oracle-healthcheck$ docker exec -it oracle-free sqlplus / as sysdba
+
+SQL*Plus: Release 23.26.4.0.0 - Production on Wed Dec 16 05:20:53 2026
+Version 23.26.4.0.0
+
+Copyright (c) 1982, 2026, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+
+SQL> ALTER SESSION SET CONTAINER = FREEPDB1;
+
+Session altered.
+
+SQL> SHOW CON_NAME
+
+CON_NAME
+------------------------------
+FREEPDB1
+SQL> SELECT COUNT(*) AS USER_COUNT FROM DBA_USERS WHERE USERNAME = 'HC_MONITOR';
+
+USER_COUNT
+----------
+         0
+
+SQL> @/tmp/02_create_monitor_user.sql
+Target PDB: FREEPDB1
+
+PL/SQL procedure successfully completed.
+
+Type the PDB name shown above to continue: FREEPDB1
+
+PL/SQL procedure successfully completed.
+
+
+User created.
+
+Changing password for HC_MONITOR
+New password:
+Retype new password:
+Password changed
+
+PL/SQL procedure successfully completed.
+
+Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+siham_essaouab@DESKTOP-P2NJOG3:~/oracle-healthcheck$ echo $?
+0
+siham_essaouab@DESKTOP-P2NJOG3:~/oracle-healthcheck$ docker exec -it oracle-free sqlplus / as sysdba
+
+SQL*Plus: Release 23.26.4.0.0 - Production on Wed Dec 16 05:23:31 2026
+Version 23.26.4.0.0
+
+Copyright (c) 1982, 2026, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+
+SQL> ALTER SESSION SET CONTAINER = FREEPDB1;
+
+Session altered.
+
+SQL> SET LINESIZE 120
+SQL> COLUMN USERNAME FORMAT A12
+SQL> COLUMN PROFILE FORMAT A22
+SQL> SELECT USERNAME, ACCOUNT_STATUS, AUTHENTICATION_TYPE, READ_ONLY, PROFILE FROM DBA_USERS WHERE USERNAME = 'HC_MONITOR';
+
+USERNAME     ACCOUNT_STATUS                   AUTHENTI REA PROFILE
+------------ -------------------------------- -------- --- ----------------------
+HC_MONITOR   OPEN                             PASSWORD YES HC_MONITOR_PROFILE
+
+SQL> EXIT
+Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
