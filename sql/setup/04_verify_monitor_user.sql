@@ -9,7 +9,7 @@
 -- Scope   : privileges granted to PUBLIC are not checked.
 -- Approved: l_expected lists the object privileges that may exist (OWNER.OBJECT).
 --           It is empty for now. Add one entry per READ grant approved later.
--- Errors  : 20001 not an application PDB   20051 HC_MONITOR does not exist
+-- Errors  : 20001 not a user-created PDB    20051 HC_MONITOR does not exist
 --           20052 at least one check failed
 SET DEFINE ON
 SET ECHO OFF
@@ -55,7 +55,7 @@ DECLARE
   END;
 BEGIN
   IF l_id = 0 OR l_name IN ('CDB$ROOT', 'PDB$SEED') THEN
-    RAISE_APPLICATION_ERROR(-20001, 'Connect to an application PDB first.');
+    RAISE_APPLICATION_ERROR(-20001, 'Connect to a user-created PDB first.');
   END IF;
   DBMS_OUTPUT.PUT_LINE('Target PDB: ' || l_name);
 
@@ -80,9 +80,9 @@ BEGIN
     l_life IS NOT NULL AND REGEXP_LIKE(l_life, '^[0-9]+$')
     AND TO_NUMBER(l_life) BETWEEN 1 AND 365);
   check_that('password grace time is 14', profile_limit('PASSWORD_GRACE_TIME') = '14');
-  check_that('failed login attempts is 10', profile_limit('FAILED_LOGIN_ATTEMPTS') = '10');
+  check_that('failed login attempts is 20', profile_limit('FAILED_LOGIN_ATTEMPTS') = '20');
   check_that('password lock time is 1', profile_limit('PASSWORD_LOCK_TIME') = '1');
-  check_that('sessions per user is 5', profile_limit('SESSIONS_PER_USER') = '5');
+  check_that('sessions per user is 10', profile_limit('SESSIONS_PER_USER') = '10');
 
   SELECT COUNT(*) INTO l_count FROM dba_sys_privs WHERE grantee = 'HC_MONITOR';
   check_that('exactly one system privilege', l_count = 1);

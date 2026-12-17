@@ -1,0 +1,65 @@
+E37 - Tests of sql/setup/04_verify_monitor_user.sql (read-only check of HC_MONITOR)
+Recorded on 17 December 2026 from the real terminal output (WSL, container oracle-free). SQL*Plus banner lines are omitted; nothing else is changed.
+The script only reads the data dictionary of the current PDB. It changes nothing.
+Script copied to /tmp in the container; SHA-256 identical on both sides:
+dfa0daf41150461bc4c700b08dcd3123e1c7a6360aa6d522707e5b25d9621cc6
+
+==== Test 1: script run in CDB$ROOT (expected: refused) ====
+17:01 UTC
+
+SQL> SHOW CON_NAME
+
+CON_NAME
+------------------------------
+CDB$ROOT
+SQL> @/tmp/04_verify_monitor_user.sql
+DECLARE
+*
+ERROR at line 1:
+ORA-20001: Connect to a user-created PDB first.
+ORA-06512: at line 37
+
+siham_essaouab@DESKTOP-P2NJOG3:~/oracle-healthcheck$ echo $?
+1
+
+==== Test 2: script run in FREEPDB1 (expected: all checks pass) ====
+17:03 UTC
+
+SQL> ALTER SESSION SET CONTAINER = FREEPDB1;
+
+Session altered.
+
+SQL> SHOW CON_NAME
+
+CON_NAME
+------------------------------
+FREEPDB1
+SQL> @/tmp/04_verify_monitor_user.sql
+Target PDB: FREEPDB1
+INFO  account status: OPEN, password expiry: 2027-06-14
+PASS  account status is OPEN
+PASS  authentication is PASSWORD
+PASS  account is READ ONLY
+PASS  profile is HC_MONITOR_PROFILE
+PASS  password lifetime is a number from 1 to 365
+PASS  password grace time is 14
+PASS  failed login attempts is 20
+PASS  password lock time is 1
+PASS  sessions per user is 10
+PASS  exactly one system privilege
+PASS  that privilege is CREATE SESSION without admin option
+PASS  no role granted
+PASS  object privileges match the approved list
+PASS  every object privilege is an approved READ, not grantable
+PASS  no column privilege
+PASS  no schema privilege
+PASS  no administrative privilege
+PASS  no proxy relation
+PASS  no tablespace quota
+PASS  owns no object
+All checks passed.
+siham_essaouab@DESKTOP-P2NJOG3:~/oracle-healthcheck$ echo $?
+0
+
+Reading: the account is OPEN, READ ONLY, uses the monitor profile with the development limits,
+holds only CREATE SESSION, and has no role, no object privilege, no quota and no object.
