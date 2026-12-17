@@ -7,9 +7,10 @@
 --           below (SYSDBA has both).
 -- Scope   : READ grants on views are NOT in this file. They are added later,
 --           one approved batch per indicator group, in separate files.
--- Errors  : 20001 not an application PDB   20041 account missing or not as expected
---           20042 a role is already granted 20044 another system privilege exists
---           20043 final check failed
+-- Errors  : 20001 not a user-created PDB    20004 confirmation mismatch
+--           20041 account missing or not as expected
+--           20042 a role is already granted 20043 final check failed
+--           20044 another system privilege exists
 -- Failure : GRANT commits at once. Nothing is revoked automatically.
 SET DEFINE ON
 SET ECHO OFF
@@ -26,7 +27,7 @@ DECLARE
   l_count PLS_INTEGER;
 BEGIN
   IF l_id = 0 OR l_name IN ('CDB$ROOT', 'PDB$SEED') THEN
-    RAISE_APPLICATION_ERROR(-20001, 'Connect to an application PDB first.');
+    RAISE_APPLICATION_ERROR(-20001, 'Connect to a user-created PDB first.');
   END IF;
   SELECT COUNT(*) INTO l_count FROM dba_users
    WHERE username = 'HC_MONITOR' AND account_status = 'OPEN'
@@ -48,7 +49,14 @@ BEGIN
 END;
 /
 
-PAUSE Check the PDB name, then press Enter (Ctrl+C to cancel).
+ACCEPT confirm_pdb CHAR PROMPT 'Type the PDB name shown above to continue: '
+
+BEGIN
+  IF NVL(UPPER(q'~&confirm_pdb~'), '(none)') <> UPPER(SYS_CONTEXT('USERENV', 'CON_NAME')) THEN
+    RAISE_APPLICATION_ERROR(-20004, 'Confirmation does not match the PDB name.');
+  END IF;
+END;
+/
 
 GRANT CREATE SESSION TO HC_MONITOR;
 

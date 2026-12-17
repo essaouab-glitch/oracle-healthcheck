@@ -1,0 +1,148 @@
+E36 - Tests of sql/setup/03_grant_monitor.sql (grant CREATE SESSION to HC_MONITOR)
+Recorded on 17 December 2026 from the real terminal output (WSL, container oracle-free). SQL*Plus banner lines and Help URL lines are omitted; nothing else is changed.
+Script copied to /tmp in the container; SHA-256 identical on both sides:
+95b672126bb2a95fa7457ba1fc8ed1ea036bf70e922070e8958b3e1bdae8253a
+
+==== Test 1: script run in CDB$ROOT (expected: refused, no grant) ====
+12:06 UTC
+
+SQL> SHOW CON_NAME
+
+CON_NAME
+------------------------------
+CDB$ROOT
+SQL> @/tmp/03_grant_monitor.sql
+DECLARE
+*
+ERROR at line 1:
+ORA-20001: Connect to a user-created PDB first.
+ORA-06512: at line 7
+
+siham_essaouab@DESKTOP-P2NJOG3:~/oracle-healthcheck$ echo $?
+1
+
+==== Test 2: empty confirmation in FREEPDB1 (expected: refused before the grant) ====
+12:24 UTC
+
+SQL> ALTER SESSION SET CONTAINER = FREEPDB1;
+
+Session altered.
+
+SQL> SHOW CON_NAME
+
+CON_NAME
+------------------------------
+FREEPDB1
+SQL> @/tmp/03_grant_monitor.sql
+Target PDB: FREEPDB1
+
+PL/SQL procedure successfully completed.
+
+Type the PDB name shown above to continue:
+BEGIN
+*
+ERROR at line 1:
+ORA-20004: Confirmation does not match the PDB name.
+ORA-06512: at line 3
+
+siham_essaouab@DESKTOP-P2NJOG3:~/oracle-healthcheck$ echo $?
+1
+
+==== Test 3: login of HC_MONITOR before the grant (password typed at the hidden prompt) ====
+12:33 UTC: correct password, privilege missing.
+
+siham_essaouab@DESKTOP-P2NJOG3:~/oracle-healthcheck$ docker exec -it oracle-free sqlplus HC_MONITOR@//localhost:1521/FREEPDB1
+Enter password:
+ERROR:
+ORA-01045: Login denied. User HC_MONITOR does not have CREATE SESSION
+privilege.
+
+Enter user-name: ^C
+
+Note: exit code 0 after Ctrl+C is not a login result.
+
+12:38 UTC: password mistyped (a failed attempt counts against the profile limit).
+
+Enter password:
+ERROR:
+ORA-01017: invalid credential or not authorized; logon denied
+
+12:39 UTC: privilege still missing, then two mistyped attempts.
+
+Enter password:
+ERROR:
+ORA-01045: Login denied. User HC_MONITOR does not have CREATE SESSION
+privilege.
+
+Enter user-name: HC_MONITOR
+Enter password:
+ERROR:
+ORA-01017: invalid credential or not authorized; logon denied
+
+Enter user-name:
+ERROR:
+ORA-01017: invalid credential or not authorized; logon denied
+
+SP2-0157: unable to CONNECT to ORACLE after 3 attempts, exiting SQL*Plus
+siham_essaouab@DESKTOP-P2NJOG3:~/oracle-healthcheck$ echo $?
+1
+
+==== Test 4: real grant in FREEPDB1, then login after the grant ====
+12:54 UTC
+
+SQL> ALTER SESSION SET CONTAINER = FREEPDB1;
+
+Session altered.
+
+SQL> SHOW CON_NAME
+
+CON_NAME
+------------------------------
+FREEPDB1
+SQL> @/tmp/03_grant_monitor.sql
+Target PDB: FREEPDB1
+
+PL/SQL procedure successfully completed.
+
+Type the PDB name shown above to continue: FREEPDB1
+
+PL/SQL procedure successfully completed.
+
+
+Grant succeeded.
+
+
+PL/SQL procedure successfully completed.
+
+siham_essaouab@DESKTOP-P2NJOG3:~/oracle-healthcheck$ echo $?
+0
+
+12:57 UTC: login of HC_MONITOR after the grant.
+
+Enter password:
+
+Connected to:
+Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+
+SQL> SELECT USER, SYS_CONTEXT('USERENV','CON_NAME') FROM DUAL;
+
+USER
+--------------------------------------------------------------------------------
+SYS_CONTEXT('USERENV','CON_NAME')
+--------------------------------------------------------------------------------
+HC_MONITOR
+FREEPDB1
+
+SQL> SELECT COUNT(*) FROM dba_users;
+SELECT COUNT(*) FROM dba_users
+                     *
+ERROR at line 1:
+ORA-00942: table or view "SYS"."DBA_USERS" does not exist
+
+SQL> EXIT
+siham_essaouab@DESKTOP-P2NJOG3:~/oracle-healthcheck$ echo $?
+0
+
+Reading: before the grant the account is refused (privilege missing); after it, the
+account connects to FREEPDB1 and cannot read DBA_USERS (least privilege).
