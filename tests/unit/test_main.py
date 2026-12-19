@@ -105,3 +105,82 @@ def test_a_command_is_required():
     with pytest.raises(SystemExit) as info:
         cli.main([])
     assert info.value.code == 2
+
+
+def test_interval_is_passed_to_the_scheduler(run_setup, monkeypatch):
+    config, out = run_setup
+    calls = []
+
+    def fake_forever(run_once, interval, max_runs):
+        calls.append((interval, max_runs))
+        return run_once()
+
+    monkeypatch.setattr(cli, "run_forever", fake_forever)
+    args = ["run", "--config", str(config), "--output-dir", str(out), "--interval", "5", "--max-runs", "2"]
+    assert cli.main(args) == 0
+    assert calls == [(5, 2)]
+
+
+@pytest.mark.parametrize("extra", [
+    ["--interval", "4"], ["--interval", "0"], ["--max-runs", "3"], ["--interval", "5", "--max-runs", "0"],
+])
+def test_bad_scheduler_options_are_refused_before_any_run(run_setup, extra):
+    config, out = run_setup
+    with pytest.raises(SystemExit) as info:
+        cli.main(["run", "--config", str(config), "--output-dir", str(out)] + extra)
+    assert info.value.code == 2
+    assert not out.exists()
+
+
+def test_a_run_prints_an_alert_for_a_critical_indicator(run_setup, monkeypatch, capsys):
+    config, out = run_setup
+    report = make_report(exit_code=2)
+    report["results"][0]["status"] = "CRITICAL"
+    report["results"][0]["value"] = 9
+    monkeypatch.setattr(cli, "run_checks", lambda cfg, target, password: report)
+    assert cli.main(["run", "--config", str(config), "--output-dir", str(out)]) == 2
+    assert "ALERT [CRITICAL] IND-04 Invalid objects = 9 count" in capsys.readouterr().out
+
+
+def test_a_healthy_run_prints_no_alert(run_setup, capsys):
+    config, out = run_setup
+    assert cli.main(["run", "--config", str(config), "--output-dir", str(out)]) == 0
+    assert "ALERT" not in capsys.readouterr().out
+
+
+def auth_failure_report(category="authentication failed"):
+    report = make_report(exit_code=2)
+    report["results"] = [{"indicator_id": "IND-01", "name": "Database availability",
+                          "status": "CRITICAL", "value": None, "unit": "status",
+                          "details": {"code": "ORA-01017", "category": category},
+                          "message": "Connection failed.", "recommendation": "",
+                          "duration_ms": 0.0}]
+    return report
+
+
+def test_authentication_failure_is_detected_only_for_authentication():
+    assert cli._authentication_failed(auth_failure_report()) is True
+    assert cli._authentication_failed(auth_failure_report("listener unreachable or network")) is False
+    assert cli._authentication_failed(make_report()) is False
+    assert cli._authentication_failed({}) is False
+
+
+def test_the_schedule_stops_after_one_run_when_the_login_is_refused(run_setup, monkeypatch):
+    config, out = run_setup
+    calls = []
+
+    def fake_run(cfg, target, password):
+        calls.append(1)
+        return auth_failure_report()
+
+    monkeypatch.setattr(cli, "run_checks", fake_run)
+    args = ["run", "--config", str(config), "--output-dir", str(out), "--interval", "5", "--max-runs", "3"]
+    assert cli.main(args) == 2
+    assert len(calls) == 1
+    assert len(list(out.glob("*.json"))) == 1 and len(list(out.glob("*.html"))) == 1
+
+
+def test_a_single_run_with_a_refused_login_just_returns_the_exit_code(run_setup, monkeypatch):
+    config, out = run_setup
+    monkeypatch.setattr(cli, "run_checks", lambda cfg, target, password: auth_failure_report())
+    assert cli.main(["run", "--config", str(config), "--output-dir", str(out)]) == 2
