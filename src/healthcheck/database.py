@@ -15,8 +15,11 @@ Safety rules of this module:
 from __future__ import annotations
 
 import logging
+import os
 import re
 import time
+from functools import lru_cache
+from pathlib import Path
 
 import oracledb
 
@@ -126,3 +129,47 @@ def fetch_all(
     if len(rows) > max_rows:
         raise QueryError(f"The query returned more than {max_rows} rows.")
     return [dict(zip(names, row)) for row in rows]
+
+
+_QUERY_NAME = re.compile(r"[a-z0-9_]{1,64}")
+
+
+def sql_directory() -> Path:
+    """Folder of the query files: HEALTHCHECK_SQL_DIR, or sql/checks in the repository."""
+    override = os.environ.get("HEALTHCHECK_SQL_DIR")
+    if override:
+        return Path(override)
+    return Path(__file__).resolve().parents[2] / "sql" / "checks"
+
+
+@lru_cache(maxsize=None)
+def _read_query(directory: str, name: str) -> str:
+    path = Path(directory) / f"{name}.sql"
+    try:
+        text = path.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        raise QueryError(f"Query file not found: {name}") from None
+    except (OSError, UnicodeDecodeError):
+        raise QueryError(f"Query file cannot be read: {name}") from None
+    lines = [line.rstrip() for line in text.splitlines()
+             if line.strip() and not line.lstrip().startswith("--")]
+    sql = "\n".join(lines).strip()
+    if sql.endswith(";"):
+        sql = sql[:-1].rstrip()
+    if not sql:
+        raise QueryError(f"Query file is empty: {name}")
+    if ";" in sql:
+        raise QueryError(f"Query file must hold exactly one statement: {name}")
+    return sql
+
+
+def load_query(name: str) -> str:
+    """Return the text of sql/checks/<name>.sql, ready for fetch_all.
+
+    The name is limited to lower-case letters, digits and underscores, so it can never
+    leave the query folder. Header comments, blank lines and one final semicolon are
+    removed. Several statements in one file are refused.
+    """
+    if not isinstance(name, str) or _QUERY_NAME.fullmatch(name) is None:
+        raise QueryError("Invalid query name.")
+    return _read_query(str(sql_directory()), name)
