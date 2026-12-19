@@ -1,0 +1,37 @@
+T0 stop listener : 14:16:13
+
+LSNRCTL for Linux: Version 23.26.4.0.0 - Production on 19-DEC-2026 14:16:13
+
+Copyright (c) 1991, 2026, Oracle.  All rights reserved.
+
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=0.0.0.0)(PORT=1521)))
+The command completed successfully
+T1 run started   : 14:16:13
+{"timestamp": "2026-12-19T14:16:13.997823+00:00", "level": "WARNING", "logger": "healthcheck.database", "message": "Connection failed.", "event": "db_connect_failed", "target": "local-free", "code": "DPY-6005"}
+{"timestamp": "2026-12-19T14:16:14.000451+00:00", "level": "ERROR", "logger": "healthcheck.alerts", "message": "Indicator needs attention.", "event": "alert", "target": "local-free", "indicator": "IND-01", "status": "CRITICAL"}
+{"timestamp": "2026-12-19T14:16:14.000930+00:00", "level": "WARNING", "logger": "healthcheck.alerts", "message": "Indicator needs attention.", "event": "alert", "target": "local-free", "indicator": "IND-02", "status": "UNKNOWN"}
+{"timestamp": "2026-12-19T14:16:14.001027+00:00", "level": "WARNING", "logger": "healthcheck.alerts", "message": "Indicator needs attention.", "event": "alert", "target": "local-free", "indicator": "IND-03", "status": "UNKNOWN"}
+{"timestamp": "2026-12-19T14:16:14.001060+00:00", "level": "WARNING", "logger": "healthcheck.alerts", "message": "Indicator needs attention.", "event": "alert", "target": "local-free", "indicator": "IND-04", "status": "UNKNOWN"}
+{"timestamp": "2026-12-19T14:16:14.001117+00:00", "level": "WARNING", "logger": "healthcheck.alerts", "message": "Indicator needs attention.", "event": "alert", "target": "local-free", "indicator": "IND-05", "status": "UNKNOWN"}
+{"timestamp": "2026-12-19T14:16:14.001187+00:00", "level": "WARNING", "logger": "healthcheck.alerts", "message": "Indicator needs attention.", "event": "alert", "target": "local-free", "indicator": "IND-06", "status": "UNKNOWN"}
+{"timestamp": "2026-12-19T14:16:14.001331+00:00", "level": "WARNING", "logger": "healthcheck.alerts", "message": "Indicator needs attention.", "event": "alert", "target": "local-free", "indicator": "IND-07", "status": "UNKNOWN"}
+{"timestamp": "2026-12-19T14:16:14.001500+00:00", "level": "WARNING", "logger": "healthcheck.alerts", "message": "Indicator needs attention.", "event": "alert", "target": "local-free", "indicator": "IND-08", "status": "UNKNOWN"}
+[CRITICAL] IND-01 Database availability Connection failed.
+[UNKNOWN ] IND-02 Tablespace usage No connection.
+[UNKNOWN ] IND-03 Session and process utilization No connection.
+[UNKNOWN ] IND-04 Invalid objects No connection.
+[UNKNOWN ] IND-05 Locked or expiring accounts No connection.
+[UNKNOWN ] IND-06 Blocking sessions No connection.
+[UNKNOWN ] IND-07 Long-running queries No connection.
+[UNKNOWN ] IND-08 Connection latency No connection.
+ALERT [CRITICAL] IND-01 Database availability
+ALERT [UNKNOWN] IND-02 Tablespace usage
+ALERT [UNKNOWN] IND-03 Session and process utilization
+ALERT [UNKNOWN] IND-04 Invalid objects
+ALERT [UNKNOWN] IND-05 Locked or expiring accounts
+ALERT [UNKNOWN] IND-06 Blocking sessions
+ALERT [UNKNOWN] IND-07 Long-running queries
+ALERT [UNKNOWN] IND-08 Connection latency
+exit_code=2 duration_ms=29.5 report=reports/healthcheck_local-free_20261219T141613Z.json html=reports/healthcheck_local-free_20261219T141613Z.html
+exit code: 2
+T2 run finished  : 14:16:14

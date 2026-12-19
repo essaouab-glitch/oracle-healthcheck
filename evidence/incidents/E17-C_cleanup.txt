@@ -1,0 +1,46 @@
+T3 start listener: 14:16:35
+
+LSNRCTL for Linux: Version 23.26.4.0.0 - Production on 19-DEC-2026 14:16:35
+
+Copyright (c) 1991, 2026, Oracle.  All rights reserved.
+
+Starting /opt/oracle/product/26ai/dbhomeFree/bin/tnslsnr: please wait...
+
+TNSLSNR for Linux: Version 23.26.4.0.0 - Production
+System parameter file is /opt/oracle/product/26ai/dbhomeFree/network/admin/listener.ora
+Log messages written to /opt/oracle/diag/tnslsnr/10f3bce78a09/listener/alert/log.xml
+Listening on: (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=0.0.0.0)(PORT=1521)))
+Listening on: (DESCRIPTION=(ADDRESS=(PROTOCOL=ipc)(KEY=EXTPROC1521)))
+
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=0.0.0.0)(PORT=1521)))
+STATUS of the LISTENER
+------------------------
+Alias                     LISTENER
+Version                   TNSLSNR for Linux: Version 23.26.4.0.0 - Production
+Start Date                19-DEC-2026 14:16:35
+Uptime                    0 days 0 hr. 0 min. 0 sec
+Trace Level               off
+Security                  ON: Local OS Authentication
+SNMP                      OFF
+Default Service           FREE
+Listener Parameter File   /opt/oracle/product/26ai/dbhomeFree/network/admin/listener.ora
+Listener Log File         /opt/oracle/diag/tnslsnr/10f3bce78a09/listener/alert/log.xml
+Listening Endpoints Summary...
+  (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=0.0.0.0)(PORT=1521)))
+  (DESCRIPTION=(ADDRESS=(PROTOCOL=ipc)(KEY=EXTPROC1521)))
+The listener supports no services
+The command completed successfully
+freepdb1 registered after about 50 s: 14:17:20
+Uptime                    0 days 0 hr. 0 min. 45 sec
+Service "freepdb1" has 1 instance(s).
+{"timestamp": "2026-12-19T14:17:20.418586+00:00", "level": "INFO", "logger": "healthcheck.database", "message": "Connected.", "event": "db_connected", "target": "local-free", "duration_ms": 31.9}
+[OK      ] IND-01 Database availability
+[OK      ] IND-02 Tablespace usage = 0.08 %
+[OK      ] IND-03 Session and process utilization = 44.5 %
+[OK      ] IND-04 Invalid objects = 0 count
+[OK      ] IND-05 Locked or expiring accounts = 0 risk score
+[OK      ] IND-06 Blocking sessions = 0.0 seconds
+[OK      ] IND-07 Long-running queries = 0.0 seconds
+[OK      ] IND-08 Connection latency = 32.6 ms
+exit_code=0 duration_ms=76.6 report=reports/healthcheck_local-free_20261219T141720Z.json html=reports/healthcheck_local-free_20261219T141720Z.html
+exit code: 0
