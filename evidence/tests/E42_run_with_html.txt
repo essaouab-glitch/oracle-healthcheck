@@ -1,0 +1,10 @@
+{"timestamp": "2026-12-19T06:18:22.565581+00:00", "level": "INFO", "logger": "healthcheck.database", "message": "Connected.", "event": "db_connected", "target": "local-free", "duration_ms": 145.8}
+[OK      ] IND-01 Database availability
+[OK      ] IND-02 Tablespace usage = 0.08 %
+[OK      ] IND-03 Session and process utilization = 44.0 %
+[OK      ] IND-04 Invalid objects = 0 count
+[OK      ] IND-05 Locked or expiring accounts = 0 risk score
+[OK      ] IND-06 Blocking sessions = 0.0 seconds
+[OK      ] IND-07 Long-running queries = 0.0 seconds
+[OK      ] IND-08 Connection latency = 146.9 ms
+exit_code=0 duration_ms=484.4 report=reports/healthcheck_local-free_20261219T061822Z.json html=reports/healthcheck_local-free_20261219T061822Z.html
