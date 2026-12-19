@@ -1,0 +1,112 @@
+Sat Dec 19 11:00:30 UTC 2026
+{"timestamp": "2026-12-19T11:00:31.099376+00:00", "level": "INFO", "logger": "healthcheck.database", "message": "Connected.", "event": "db_connected", "target": "local-free", "duration_ms": 128.4}
+[OK      ] IND-01 Database availability
+[OK      ] IND-02 Tablespace usage = 0.08 %
+[OK      ] IND-03 Session and process utilization = 44.0 %
+[OK      ] IND-04 Invalid objects = 0 count
+[OK      ] IND-05 Locked or expiring accounts = 0 risk score
+[OK      ] IND-06 Blocking sessions = 0.0 seconds
+[OK      ] IND-07 Long-running queries = 0.0 seconds
+[OK      ] IND-08 Connection latency = 147.3 ms
+exit_code=0 duration_ms=337.1 report=reports/healthcheck_local-free_20261219T110030Z.json html=reports/healthcheck_local-free_20261219T110030Z.html
+{"timestamp": "2026-12-19T11:00:31.310499+00:00", "level": "INFO", "logger": "healthcheck.scheduler", "message": "Run finished.", "event": "run_finished", "code": 0, "count": 1}
+{"timestamp": "2026-12-19T11:00:36.036695+00:00", "level": "INFO", "logger": "healthcheck.database", "message": "Connected.", "event": "db_connected", "target": "local-free", "duration_ms": 65.7}
+[OK      ] IND-01 Database availability
+[OK      ] IND-02 Tablespace usage = 0.08 %
+[OK      ] IND-03 Session and process utilization = 44.0 %
+[OK      ] IND-04 Invalid objects = 0 count
+[OK      ] IND-05 Locked or expiring accounts = 0 risk score
+[OK      ] IND-06 Blocking sessions = 0.0 seconds
+[OK      ] IND-07 Long-running queries = 0.0 seconds
+[OK      ] IND-08 Connection latency = 66.5 ms
+exit_code=0 duration_ms=134.1 report=reports/healthcheck_local-free_20261219T110035Z.json html=reports/healthcheck_local-free_20261219T110035Z.html
+{"timestamp": "2026-12-19T11:00:36.107101+00:00", "level": "INFO", "logger": "healthcheck.scheduler", "message": "Run finished.", "event": "run_finished", "code": 0, "count": 2}
+{"timestamp": "2026-12-19T11:00:41.078886+00:00", "level": "INFO", "logger": "healthcheck.database", "message": "Connected.", "event": "db_connected", "target": "local-free", "duration_ms": 107.8}
+[OK      ] IND-01 Database availability
+[OK      ] IND-02 Tablespace usage = 0.08 %
+[OK      ] IND-03 Session and process utilization = 44.5 %
+[OK      ] IND-04 Invalid objects = 0 count
+[OK      ] IND-05 Locked or expiring accounts = 0 risk score
+[OK      ] IND-06 Blocking sessions = 0.0 seconds
+[OK      ] IND-07 Long-running queries = 0.0 seconds
+[OK      ] IND-08 Connection latency = 109.8 ms
+exit_code=0 duration_ms=224.3 report=reports/healthcheck_local-free_20261219T110040Z.json html=reports/healthcheck_local-free_20261219T110040Z.html
+{"timestamp": "2026-12-19T11:00:41.198158+00:00", "level": "INFO", "logger": "healthcheck.scheduler", "message": "Run finished.", "event": "run_finished", "code": 0, "count": 3}
+{"timestamp": "2026-12-19T11:00:47.863863+00:00", "level": "INFO", "logger": "healthcheck.database", "message": "Connected.", "event": "db_connected", "target": "local-free", "duration_ms": 100.5}
+[OK      ] IND-01 Database availability
+[OK      ] IND-02 Tablespace usage = 0.08 %
+[OK      ] IND-03 Session and process utilization = 45.0 %
+[OK      ] IND-04 Invalid objects = 0 count
+[OK      ] IND-05 Locked or expiring accounts = 0 risk score
+[OK      ] IND-06 Blocking sessions = 0.0 seconds
+[OK      ] IND-07 Long-running queries = 0.0 seconds
+[OK      ] IND-08 Connection latency = 102.2 ms
+exit_code=0 duration_ms=212.2 report=reports/healthcheck_local-free_20261219T110047Z.json html=reports/healthcheck_local-free_20261219T110047Z.html
+{"timestamp": "2026-12-19T11:00:47.978134+00:00", "level": "INFO", "logger": "healthcheck.scheduler", "message": "Run finished.", "event": "run_finished", "code": 0, "count": 4}
+{"timestamp": "2026-12-19T11:00:52.948059+00:00", "level": "INFO", "logger": "healthcheck.database", "message": "Connected.", "event": "db_connected", "target": "local-free", "duration_ms": 184.6}
+[OK      ] IND-01 Database availability
+[OK      ] IND-02 Tablespace usage = 0.08 %
+[OK      ] IND-03 Session and process utilization = 45.0 %
+[OK      ] IND-04 Invalid objects = 0 count
+[OK      ] IND-05 Locked or expiring accounts = 0 risk score
+[OK      ] IND-06 Blocking sessions = 0.0 seconds
+[OK      ] IND-07 Long-running queries = 0.0 seconds
+[OK      ] IND-08 Connection latency = 186.4 ms
+exit_code=0 duration_ms=328.5 report=reports/healthcheck_local-free_20261219T110052Z.json html=reports/healthcheck_local-free_20261219T110052Z.html
+{"timestamp": "2026-12-19T11:00:53.098485+00:00", "level": "INFO", "logger": "healthcheck.scheduler", "message": "Run finished.", "event": "run_finished", "code": 0, "count": 5}
+{"timestamp": "2026-12-19T11:00:57.909354+00:00", "level": "INFO", "logger": "healthcheck.database", "message": "Connected.", "event": "db_connected", "target": "local-free", "duration_ms": 145.6}
+[OK      ] IND-01 Database availability
+[OK      ] IND-02 Tablespace usage = 0.08 %
+[OK      ] IND-03 Session and process utilization = 45.0 %
+[OK      ] IND-04 Invalid objects = 0 count
+[OK      ] IND-05 Locked or expiring accounts = 0 risk score
+[OK      ] IND-06 Blocking sessions = 0.0 seconds
+[OK      ] IND-07 Long-running queries = 0.0 seconds
+[OK      ] IND-08 Connection latency = 146.7 ms
+exit_code=0 duration_ms=254.6 report=reports/healthcheck_local-free_20261219T110057Z.json html=reports/healthcheck_local-free_20261219T110057Z.html
+{"timestamp": "2026-12-19T11:00:58.020410+00:00", "level": "INFO", "logger": "healthcheck.scheduler", "message": "Run finished.", "event": "run_finished", "code": 0, "count": 6}
+{"timestamp": "2026-12-19T11:01:02.831350+00:00", "level": "INFO", "logger": "healthcheck.database", "message": "Connected.", "event": "db_connected", "target": "local-free", "duration_ms": 67.4}
+[OK      ] IND-01 Database availability
+[OK      ] IND-02 Tablespace usage = 0.08 %
+[OK      ] IND-03 Session and process utilization = 45.0 %
+[OK      ] IND-04 Invalid objects = 0 count
+[OK      ] IND-05 Locked or expiring accounts = 0 risk score
+[OK      ] IND-06 Blocking sessions = 0.0 seconds
+[OK      ] IND-07 Long-running queries = 0.0 seconds
+[OK      ] IND-08 Connection latency = 70.1 ms
+exit_code=0 duration_ms=204.3 report=reports/healthcheck_local-free_20261219T110102Z.json html=reports/healthcheck_local-free_20261219T110102Z.html
+{"timestamp": "2026-12-19T11:01:02.970848+00:00", "level": "INFO", "logger": "healthcheck.scheduler", "message": "Run finished.", "event": "run_finished", "code": 0, "count": 7}
+{"timestamp": "2026-12-19T11:01:07.834108+00:00", "level": "INFO", "logger": "healthcheck.database", "message": "Connected.", "event": "db_connected", "target": "local-free", "duration_ms": 69.9}
+[OK      ] IND-01 Database availability
+[OK      ] IND-02 Tablespace usage = 0.08 %
+[OK      ] IND-03 Session and process utilization = 45.0 %
+[OK      ] IND-04 Invalid objects = 0 count
+[OK      ] IND-05 Locked or expiring accounts = 0 risk score
+[OK      ] IND-06 Blocking sessions = 0.0 seconds
+[OK      ] IND-07 Long-running queries = 0.0 seconds
+[OK      ] IND-08 Connection latency = 72.1 ms
+exit_code=0 duration_ms=168.5 report=reports/healthcheck_local-free_20261219T110107Z.json html=reports/healthcheck_local-free_20261219T110107Z.html
+{"timestamp": "2026-12-19T11:01:07.934149+00:00", "level": "INFO", "logger": "healthcheck.scheduler", "message": "Run finished.", "event": "run_finished", "code": 0, "count": 8}
+{"timestamp": "2026-12-19T11:01:12.831949+00:00", "level": "INFO", "logger": "healthcheck.database", "message": "Connected.", "event": "db_connected", "target": "local-free", "duration_ms": 67.6}
+[OK      ] IND-01 Database availability
+[OK      ] IND-02 Tablespace usage = 0.08 %
+[OK      ] IND-03 Session and process utilization = 45.0 %
+[OK      ] IND-04 Invalid objects = 0 count
+[OK      ] IND-05 Locked or expiring accounts = 0 risk score
+[OK      ] IND-06 Blocking sessions = 0.0 seconds
+[OK      ] IND-07 Long-running queries = 0.0 seconds
+[OK      ] IND-08 Connection latency = 68.6 ms
+exit_code=0 duration_ms=148.9 report=reports/healthcheck_local-free_20261219T110112Z.json html=reports/healthcheck_local-free_20261219T110112Z.html
+{"timestamp": "2026-12-19T11:01:12.915194+00:00", "level": "INFO", "logger": "healthcheck.scheduler", "message": "Run finished.", "event": "run_finished", "code": 0, "count": 9}
+{"timestamp": "2026-12-19T11:01:19.629903+00:00", "level": "INFO", "logger": "healthcheck.database", "message": "Connected.", "event": "db_connected", "target": "local-free", "duration_ms": 86.0}
+[OK      ] IND-01 Database availability
+[OK      ] IND-02 Tablespace usage = 0.08 %
+[OK      ] IND-03 Session and process utilization = 45.0 %
+[OK      ] IND-04 Invalid objects = 0 count
+[OK      ] IND-05 Locked or expiring accounts = 0 risk score
+[OK      ] IND-06 Blocking sessions = 0.0 seconds
+[OK      ] IND-07 Long-running queries = 0.0 seconds
+[OK      ] IND-08 Connection latency = 87.9 ms
+exit_code=0 duration_ms=233.1 report=reports/healthcheck_local-free_20261219T110119Z.json html=reports/healthcheck_local-free_20261219T110119Z.html
+{"timestamp": "2026-12-19T11:01:19.779087+00:00", "level": "INFO", "logger": "healthcheck.scheduler", "message": "Run finished.", "event": "run_finished", "code": 0, "count": 10}
+exit=0

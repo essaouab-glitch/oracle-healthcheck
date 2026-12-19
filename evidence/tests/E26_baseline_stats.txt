@@ -1,0 +1,16 @@
+Sat Dec 19 11:21:15 UTC 2026
+runs read from the JSON reports : 10
+indicator results               : 80 | not OK: 0
+runs with exit_code != 0        : 0
+MET-02 false positives          : 0 of 10 healthy runs
+MET-04 run duration (ms)        : min 134.1 | median 218.2 | max 337.1
+MET-05 query time per indicator (ms):
+  IND-01 : min 4.0 | median 8.1 | max 22.3
+  IND-02 : min 16.3 | median 26.1 | max 51.4
+  IND-03 : min 15.5 | median 20.6 | max 31.9
+  IND-04 : min 19.2 | median 26.6 | max 115.0
+  IND-05 : min 3.5 | median 11.2 | max 18.1
+  IND-06 : min 1.6 | median 2.3 | max 3.5
+  IND-07 : min 1.1 | median 2.5 | max 3.9
+  IND-08 : min 0.9 | median 1.9 | max 18.9
+IND-08 latency (ms)             : min 66.5 | median 95.1 | max 186.4
