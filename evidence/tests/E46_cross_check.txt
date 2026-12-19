@@ -1,0 +1,71 @@
+E46 - cross-check of IND-01 to IND-05 with independent SYSDBA queries (read only), then the tool
+Sat Dec 19 20:36:21 UTC 2026
+=== A. SYSDBA queries inside FREEPDB1
+--- IND-01 instance status and PDB open mode
+
+STATUS
+------------
+OPEN
+
+OPEN_MODE  RES
+---------- ---
+READ WRITE NO
+--- IND-02 tablespace usage (percent)
+
+TABLESPACE_NAME 	       USED_PERCENT
+------------------------------ ------------
+SYSAUX					.08
+SYSTEM					.03
+TEMP					  0
+UNDOTBS1				  0
+USERS					  0
+--- IND-03 sessions, user sessions, processes and limits
+
+SESSIONS_TOTAL USER_SESSIONS  PROCESSES
+-------------- ------------- ----------
+	    85		   1	     89
+
+NAME
+--------------------------------------------------------------------------------
+VALUE
+--------------------------------------------------------------------------------------------------------------------------------------------
+processes
+200
+
+sessions
+322
+
+--- IND-04 invalid objects not maintained by Oracle
+
+INVALID_COUNT
+-------------
+	    0
+--- IND-05 accounts not maintained by Oracle
+
+USERNAME
+--------------------------------------------------------------------------------------------------------------------------------
+ACCOUNT_STATUS
+--------------------------------
+HC_MONITOR
+OPEN
+
+HC_TEST
+OPEN
+
+PDBADMIN
+OPEN
+
+sysdba exit code: 0
+=== B. the tool, right after
+Sat Dec 19 20:36:22 UTC 2026
+{"timestamp": "2026-12-19T20:36:22.635802+00:00", "level": "INFO", "logger": "healthcheck.database", "message": "Connected.", "event": "db_connected", "target": "local-free", "duration_ms": 48.8}
+[OK      ] IND-01 Database availability
+[OK      ] IND-02 Tablespace usage = 0.08 %
+[OK      ] IND-03 Session and process utilization = 44.5 %
+[OK      ] IND-04 Invalid objects = 0 count
+[OK      ] IND-05 Locked or expiring accounts = 0 risk score
+[OK      ] IND-06 Blocking sessions = 0.0 seconds
+[OK      ] IND-07 Long-running queries = 0.0 seconds
+[OK      ] IND-08 Connection latency = 50.3 ms
+exit_code=0 duration_ms=99.6 report=reports/healthcheck_local-free_20261219T203622Z.json html=reports/healthcheck_local-free_20261219T203622Z.html
+tool exit code: 0
