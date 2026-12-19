@@ -28,3 +28,7 @@ main.log
 
 # Private working notebook (not published)
 docs/project_notes.txt
+
+# Build and report output
+*.egg-info/
+reports/

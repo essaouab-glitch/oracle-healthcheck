@@ -1,0 +1,55 @@
+# Health-check configuration. It holds NO secret: the password is read from the
+# environment variable named in password_env (or from the private .env file).
+
+[general]
+report_dir = "reports"
+log_level = "INFO"
+connect_timeout_seconds = 10
+query_timeout_seconds = 30
+
+[[targets]]
+name = "local-free"
+host = "localhost"
+port = 1522
+service_name = "freepdb1"
+user = "HC_MONITOR"
+password_env = "HC_MONITOR_PASSWORD"
+
+# Thresholds are proposals until a baseline is measured (docs/indicators.md).
+[indicators."IND-01"]
+enabled = true
+
+[indicators."IND-02"]
+enabled = true
+warning = 80
+critical = 90
+
+[indicators."IND-03"]
+enabled = true
+warning = 70
+critical = 85
+
+[indicators."IND-04"]
+enabled = true
+warning = 1
+critical = 5
+
+[indicators."IND-05"]
+enabled = true
+warning = 1
+critical = 2
+
+[indicators."IND-06"]
+enabled = true
+warning = 30
+critical = 120
+
+[indicators."IND-07"]
+enabled = true
+warning = 60
+critical = 300
+
+[indicators."IND-08"]
+enabled = true
+warning = 1000
+critical = 3000
