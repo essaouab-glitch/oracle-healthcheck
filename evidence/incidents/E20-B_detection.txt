@@ -1,0 +1,37 @@
+T0 inject: 17:11:18
+
+Session altered.
+
+
+PL/SQL procedure successfully completed.
+
+
+Table created.
+
+
+View created.
+
+
+Table dropped.
+
+
+OBJECT_NAME	     OBJECT_TYPE	     STATUS
+-------------------- ----------------------- -------
+HC_VIEW 	     VIEW		     INVALID
+
+inject exit code: 0
+T1 run started: 17:11:19
+{"timestamp": "2026-12-19T17:11:20.053662+00:00", "level": "INFO", "logger": "healthcheck.database", "message": "Connected.", "event": "db_connected", "target": "local-free", "duration_ms": 29.7}
+{"timestamp": "2026-12-19T17:11:20.095282+00:00", "level": "WARNING", "logger": "healthcheck.alerts", "message": "Indicator needs attention.", "event": "alert", "target": "local-free", "indicator": "IND-04", "status": "WARNING"}
+[OK      ] IND-01 Database availability
+[OK      ] IND-02 Tablespace usage = 0.08 %
+[OK      ] IND-03 Session and process utilization = 45.0 %
+[WARNING ] IND-04 Invalid objects = 1 count
+[OK      ] IND-05 Locked or expiring accounts = 0 risk score
+[OK      ] IND-06 Blocking sessions = 0.0 seconds
+[OK      ] IND-07 Long-running queries = 0.0 seconds
+[OK      ] IND-08 Connection latency = 30.2 ms
+ALERT [WARNING] IND-04 Invalid objects = 1 count
+exit_code=1 duration_ms=70.4 report=reports/healthcheck_local-free_20261219T171120Z.json html=reports/healthcheck_local-free_20261219T171120Z.html
+exit code: 1
+T2 run finished: 17:11:20

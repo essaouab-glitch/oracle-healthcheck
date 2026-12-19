@@ -1,0 +1,31 @@
+T3 fix: 17:13:55
+
+Session altered.
+
+
+PL/SQL procedure successfully completed.
+
+
+Table created.
+
+
+View altered.
+
+
+OBJECT_NAME	     OBJECT_TYPE	     STATUS
+-------------------- ----------------------- -------
+HC_BASE 	     TABLE		     VALID
+HC_VIEW 	     VIEW		     VALID
+
+fix exit code: 0
+{"timestamp": "2026-12-19T17:13:55.775339+00:00", "level": "INFO", "logger": "healthcheck.database", "message": "Connected.", "event": "db_connected", "target": "local-free", "duration_ms": 168.3}
+[OK      ] IND-01 Database availability
+[OK      ] IND-02 Tablespace usage = 0.08 %
+[OK      ] IND-03 Session and process utilization = 45.0 %
+[OK      ] IND-04 Invalid objects = 0 count
+[OK      ] IND-05 Locked or expiring accounts = 0 risk score
+[OK      ] IND-06 Blocking sessions = 0.0 seconds
+[OK      ] IND-07 Long-running queries = 0.0 seconds
+[OK      ] IND-08 Connection latency = 169.1 ms
+exit_code=0 duration_ms=227.4 report=reports/healthcheck_local-free_20261219T171355Z.json html=reports/healthcheck_local-free_20261219T171355Z.html
+exit code: 0

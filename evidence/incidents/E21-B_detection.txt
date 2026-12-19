@@ -1,0 +1,32 @@
+T0 inject: 17:42:19
+
+Session altered.
+
+
+PL/SQL procedure successfully completed.
+
+
+User altered.
+
+
+USERNAME     ACCOUNT_STATUS
+------------ --------------------
+HC_MONITOR   OPEN
+HC_TEST      LOCKED
+
+inject exit code: 0
+T1 run started: 17:42:20
+{"timestamp": "2026-12-19T17:42:20.837015+00:00", "level": "INFO", "logger": "healthcheck.database", "message": "Connected.", "event": "db_connected", "target": "local-free", "duration_ms": 131.1}
+{"timestamp": "2026-12-19T17:42:20.983938+00:00", "level": "ERROR", "logger": "healthcheck.alerts", "message": "Indicator needs attention.", "event": "alert", "target": "local-free", "indicator": "IND-05", "status": "CRITICAL"}
+[OK      ] IND-01 Database availability
+[OK      ] IND-02 Tablespace usage = 0.08 %
+[OK      ] IND-03 Session and process utilization = 45.5 %
+[OK      ] IND-04 Invalid objects = 0 count
+[CRITICAL] IND-05 Locked or expiring accounts = 2 risk score
+[OK      ] IND-06 Blocking sessions = 0.0 seconds
+[OK      ] IND-07 Long-running queries = 0.0 seconds
+[OK      ] IND-08 Connection latency = 132.0 ms
+ALERT [CRITICAL] IND-05 Locked or expiring accounts = 2 risk score
+exit_code=2 duration_ms=276.4 report=reports/healthcheck_local-free_20261219T174220Z.json html=reports/healthcheck_local-free_20261219T174220Z.html
+exit code: 2
+T2 run finished: 17:42:21
