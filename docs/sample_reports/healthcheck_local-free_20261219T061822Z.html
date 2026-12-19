@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oracle health check - local-free - 20261219T061822Z</title>
+<style>
+body { font-family: Arial, Helvetica, sans-serif; margin: 1.5rem; color: #1b1b1b; background: #ffffff; }
+h1 { font-size: 1.4rem; margin-bottom: .3rem; }
+.meta { color: #444444; margin-top: 0; }
+.summary { list-style: none; padding: 0; display: flex; gap: .6rem; flex-wrap: wrap; }
+.summary li, .badge { padding: .2rem .6rem; border-radius: .3rem; font-weight: bold; border: 1px solid #888888; }
+.ok { background: #e3f4e3; color: #14501a; border-color: #14501a; }
+.warning { background: #fff0cc; color: #6b4500; border-color: #6b4500; }
+.critical { background: #fbe0e0; color: #8a0f0f; border-color: #8a0f0f; }
+.unknown { background: #e8e8e8; color: #333333; border-color: #333333; }
+.wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #bbbbbb; padding: .4rem .6rem; text-align: left; vertical-align: top; }
+th { background: #f2f2f2; }
+pre { margin: .3rem 0 0; white-space: pre-wrap; }
+.rec { margin-top: .3rem; }
+</style>
+</head>
+<body>
+<h1>Oracle health check report</h1>
+<p class="meta">Target <strong>local-free</strong> &middot; run <code>20261219T061822Z</code> &middot; 2026-12-19T06:18:22.419467+00:00 (UTC) &middot; duration 484.4 ms &middot; exit code <strong>0</strong></p>
+<ul class="summary">
+<li class="ok">OK: 8</li>
+<li class="warning">WARNING: 0</li>
+<li class="critical">CRITICAL: 0</li>
+<li class="unknown">UNKNOWN: 0</li>
+</ul>
+<div class="wrap">
+<table>
+<thead><tr><th>Indicator</th><th>Status</th><th>Value</th><th>Message and recommendation</th><th>Details</th></tr></thead>
+<tbody>
+<tr>
+<td>IND-01<br>Database availability</td>
+<td><span class="badge ok">OK</span></td>
+<td></td>
+<td></td>
+<td><details><summary>Details (62.8 ms)</summary><pre>{
+  &#34;instance_status&#34;: &#34;OPEN&#34;,
+  &#34;open_mode&#34;: &#34;READ WRITE&#34;,
+  &#34;restricted&#34;: &#34;NO&#34;
+}</pre></details></td>
+</tr>
+<tr>
+<td>IND-02<br>Tablespace usage</td>
+<td><span class="badge ok">OK</span></td>
+<td>0.08 %</td>
+<td></td>
+<td><details><summary>Details (47.6 ms)</summary><pre>{
+  &#34;above_warning&#34;: [],
+  &#34;tablespaces_checked&#34;: 5
+}</pre></details></td>
+</tr>
+<tr>
+<td>IND-03<br>Session and process utilization</td>
+<td><span class="badge ok">OK</span></td>
+<td>44.0 %</td>
+<td></td>
+<td><details><summary>Details (62.0 ms)</summary><pre>{
+  &#34;closest_limit&#34;: &#34;processes&#34;,
+  &#34;processes&#34;: 88,
+  &#34;processes_limit&#34;: 200,
+  &#34;processes_pct&#34;: 44.0,
+  &#34;sessions&#34;: 84,
+  &#34;sessions_limit&#34;: 322,
+  &#34;sessions_pct&#34;: 26.09,
+  &#34;user_sessions&#34;: 1
+}</pre></details></td>
+</tr>
+<tr>
+<td>IND-04<br>Invalid objects</td>
+<td><span class="badge ok">OK</span></td>
+<td>0 count</td>
+<td></td>
+<td><details><summary>Details (119.2 ms)</summary><pre>{
+  &#34;objects&#34;: []
+}</pre></details></td>
+</tr>
+<tr>
+<td>IND-05<br>Locked or expiring accounts</td>
+<td><span class="badge ok">OK</span></td>
+<td>0 risk score</td>
+<td></td>
+<td><details><summary>Details (25.5 ms)</summary><pre>{
+  &#34;accounts&#34;: [],
+  &#34;accounts_checked&#34;: 2,
+  &#34;expiry_days&#34;: 7
+}</pre></details></td>
+</tr>
+<tr>
+<td>IND-06<br>Blocking sessions</td>
+<td><span class="badge ok">OK</span></td>
+<td>0.0 seconds</td>
+<td></td>
+<td><details><summary>Details (9.3 ms)</summary><pre>{
+  &#34;blocked_sessions&#34;: 0,
+  &#34;sessions&#34;: []
+}</pre></details></td>
+</tr>
+<tr>
+<td>IND-07<br>Long-running queries</td>
+<td><span class="badge ok">OK</span></td>
+<td>0.0 seconds</td>
+<td></td>
+<td><details><summary>Details (8.4 ms)</summary><pre>{
+  &#34;active_sessions&#34;: 0
+}</pre></details></td>
+</tr>
+<tr>
+<td>IND-08<br>Connection latency</td>
+<td><span class="badge ok">OK</span></td>
+<td>146.9 ms</td>
+<td></td>
+<td><details><summary>Details (1.1 ms)</summary><pre>{
+  &#34;connect_ms&#34;: 145.8,
+  &#34;query_ms&#34;: 1.1
+}</pre></details></td>
+</tr>
+</tbody>
+</table>
+</div>
+</body>
+</html>

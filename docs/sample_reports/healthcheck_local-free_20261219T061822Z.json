@@ -1,0 +1,133 @@
+{
+  "duration_ms": 484.4,
+  "exit_code": 0,
+  "results": [
+    {
+      "details": {
+        "instance_status": "OPEN",
+        "open_mode": "READ WRITE",
+        "restricted": "NO"
+      },
+      "duration_ms": 62.8,
+      "indicator_id": "IND-01",
+      "message": "",
+      "name": "Database availability",
+      "recommendation": "",
+      "status": "OK",
+      "unit": "status",
+      "value": null
+    },
+    {
+      "details": {
+        "above_warning": [],
+        "tablespaces_checked": 5
+      },
+      "duration_ms": 47.6,
+      "indicator_id": "IND-02",
+      "message": "",
+      "name": "Tablespace usage",
+      "recommendation": "",
+      "status": "OK",
+      "unit": "%",
+      "value": 0.08
+    },
+    {
+      "details": {
+        "closest_limit": "processes",
+        "processes": 88,
+        "processes_limit": 200,
+        "processes_pct": 44.0,
+        "sessions": 84,
+        "sessions_limit": 322,
+        "sessions_pct": 26.09,
+        "user_sessions": 1
+      },
+      "duration_ms": 62.0,
+      "indicator_id": "IND-03",
+      "message": "",
+      "name": "Session and process utilization",
+      "recommendation": "",
+      "status": "OK",
+      "unit": "%",
+      "value": 44.0
+    },
+    {
+      "details": {
+        "objects": []
+      },
+      "duration_ms": 119.2,
+      "indicator_id": "IND-04",
+      "message": "",
+      "name": "Invalid objects",
+      "recommendation": "",
+      "status": "OK",
+      "unit": "count",
+      "value": 0
+    },
+    {
+      "details": {
+        "accounts": [],
+        "accounts_checked": 2,
+        "expiry_days": 7
+      },
+      "duration_ms": 25.5,
+      "indicator_id": "IND-05",
+      "message": "",
+      "name": "Locked or expiring accounts",
+      "recommendation": "",
+      "status": "OK",
+      "unit": "risk score",
+      "value": 0
+    },
+    {
+      "details": {
+        "blocked_sessions": 0,
+        "sessions": []
+      },
+      "duration_ms": 9.3,
+      "indicator_id": "IND-06",
+      "message": "",
+      "name": "Blocking sessions",
+      "recommendation": "",
+      "status": "OK",
+      "unit": "seconds",
+      "value": 0.0
+    },
+    {
+      "details": {
+        "active_sessions": 0
+      },
+      "duration_ms": 8.4,
+      "indicator_id": "IND-07",
+      "message": "",
+      "name": "Long-running queries",
+      "recommendation": "",
+      "status": "OK",
+      "unit": "seconds",
+      "value": 0.0
+    },
+    {
+      "details": {
+        "connect_ms": 145.8,
+        "query_ms": 1.1
+      },
+      "duration_ms": 1.1,
+      "indicator_id": "IND-08",
+      "message": "",
+      "name": "Connection latency",
+      "recommendation": "",
+      "status": "OK",
+      "unit": "ms",
+      "value": 146.9
+    }
+  ],
+  "run_id": "20261219T061822Z",
+  "summary": {
+    "CRITICAL": 0,
+    "OK": 8,
+    "UNKNOWN": 0,
+    "WARNING": 0
+  },
+  "target": "local-free",
+  "timestamp_utc": "2026-12-19T06:18:22.419467+00:00"
+}
