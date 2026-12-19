@@ -1,0 +1,15 @@
+E44 - reproducibility of reports (MET-09), render run twice per JSON
+Sat Dec 19 19:10:24 UTC 2026
+=== healthcheck_local-free_20261219T061822Z
+json before: 2b54f7fc9712e614
+f072067d181ae8a6
+f072067d181ae8a6
+IDENTICAL: two renders of healthcheck_local-free_20261219T061822Z
+json after : 2b54f7fc9712e614
+=== healthcheck_local-free_20261219T141613Z
+json before: 3e9e7ed8702f08fb
+9db182925a499c37
+9db182925a499c37
+IDENTICAL: two renders of healthcheck_local-free_20261219T141613Z
+json after : 3e9e7ed8702f08fb
+IDENTICAL: render equals the committed sample HTML
