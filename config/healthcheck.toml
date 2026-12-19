@@ -38,6 +38,7 @@ critical = 5
 enabled = true
 warning = 1
 critical = 2
+expiry_days = 7
 
 [indicators."IND-06"]
 enabled = true

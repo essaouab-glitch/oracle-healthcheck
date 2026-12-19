@@ -36,6 +36,7 @@ class IndicatorConfig:
     enabled: bool
     warning: float | None
     critical: float | None
+    expiry_days: int = 7
 
 
 @dataclass(frozen=True)
@@ -146,7 +147,10 @@ def _parse_indicator(indicator_id, raw) -> IndicatorConfig:
     if indicator_id not in KNOWN_INDICATORS:
         raise ConfigError(f"Unknown indicator: {indicator_id}")
     raw = _table(raw, where)
-    _only_keys(raw, {"enabled", "warning", "critical"}, where)
+    allowed = {"enabled", "warning", "critical"}
+    if indicator_id == "IND-05":
+        allowed = allowed | {"expiry_days"}
+    _only_keys(raw, allowed, where)
     enabled = raw.get("enabled", True)
     if not isinstance(enabled, bool):
         raise ConfigError(f"{where}: 'enabled' must be true or false.")
@@ -154,7 +158,8 @@ def _parse_indicator(indicator_id, raw) -> IndicatorConfig:
     critical = _threshold(raw, "critical", where)
     if warning is not None and critical is not None and warning >= critical:
         raise ConfigError(f"{where}: 'warning' must be lower than 'critical'.")
-    return IndicatorConfig(indicator_id, enabled, warning, critical)
+    expiry_days = _integer(raw, "expiry_days", where, 1, 365, 7)
+    return IndicatorConfig(indicator_id, enabled, warning, critical, expiry_days)
 
 
 def _parse_general(raw) -> GeneralConfig:

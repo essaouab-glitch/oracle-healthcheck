@@ -185,3 +185,38 @@ def test_get_target_by_name():
         config.get_target("zzz")
     with pytest.raises(ConfigError, match="Several targets"):
         config.get_target()
+
+
+def test_expiry_days_defaults_to_7_for_every_indicator():
+    config = parse_config(make(indicators={"IND-04": {}, "IND-05": {}}))
+    assert config.indicators["IND-04"].expiry_days == 7
+    assert config.indicators["IND-05"].expiry_days == 7
+
+
+def test_expiry_days_is_accepted_for_ind05():
+    config = parse_config(make(indicators={"IND-05": {"expiry_days": 30}}))
+    assert config.indicators["IND-05"].expiry_days == 30
+
+
+@pytest.mark.parametrize("value", [1, 365])
+def test_expiry_days_boundaries_are_accepted(value):
+    config = parse_config(make(indicators={"IND-05": {"expiry_days": value}}))
+    assert config.indicators["IND-05"].expiry_days == value
+
+
+@pytest.mark.parametrize("indicator", ["IND-01", "IND-02", "IND-03", "IND-04", "IND-06", "IND-07", "IND-08"])
+def test_expiry_days_is_refused_for_the_other_indicators(indicator):
+    with pytest.raises(ConfigError, match="unknown key"):
+        parse_config(make(indicators={indicator: {"expiry_days": 30}}))
+
+
+@pytest.mark.parametrize("value", [0, 366, -1, True, False, 1.5, "7", None])
+def test_expiry_days_out_of_range_or_wrong_type_is_refused(value):
+    with pytest.raises(ConfigError, match="expiry_days"):
+        parse_config(make(indicators={"IND-05": {"expiry_days": value}}))
+
+
+def test_repository_config_sets_expiry_days_for_ind05():
+    root = Path(__file__).resolve().parents[2]
+    config = load_config(root / "config" / "healthcheck.toml")
+    assert config.indicators["IND-05"].expiry_days == 7
