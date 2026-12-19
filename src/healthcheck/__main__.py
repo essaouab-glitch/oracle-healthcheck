@@ -6,7 +6,7 @@ from pathlib import Path
 
 from .alerts import emit_alerts
 from .config import load_config
-from .credentials import get_password
+from .credentials import configure_password, get_password
 from .exceptions import HealthCheckError
 from .logging_config import setup_logging
 from .report_html import load_report, write_html
@@ -35,6 +35,11 @@ def main(argv=None) -> int:
     render = sub.add_parser("render", help="rebuild the HTML report from a JSON report")
     render.add_argument("json_file")
     render.add_argument("--output-dir")
+    configure = sub.add_parser(
+        "configure", help="store the monitoring password in a private .env file"
+    )
+    configure.add_argument("--config", default="config/healthcheck.toml")
+    configure.add_argument("--target")
     args = parser.parse_args(argv)
     if args.command == "run":
         if args.interval is not None and args.interval < MIN_INTERVAL_SECONDS:
@@ -49,6 +54,15 @@ def main(argv=None) -> int:
             print(f"ERROR: {error}")
             return 3
         print(f"html={html_path}")
+        return 0
+    if args.command == "configure":
+        try:
+            target = load_config(args.config).get_target(args.target)
+            path = configure_password(target.password_env)
+        except HealthCheckError as error:
+            print(f"ERROR: {error}")
+            return 3
+        print(f"Password stored in {path} (file mode 0600).")
         return 0
     try:
         config = load_config(args.config)
