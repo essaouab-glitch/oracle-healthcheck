@@ -1,0 +1,2 @@
+{"timestamp": "2026-12-19T01:44:24.886483+00:00", "level": "INFO", "logger": "healthcheck.database", "message": "Connected.", "event": "db_connected", "target": "local-free", "duration_ms": 51.2}
+target=local-free user=HC_MONITOR connect_ms=51.2 select1=1
