@@ -1,0 +1,59 @@
+E09 - Creation of HC_MONITOR_ROLE with sql/setup/05_create_monitor_role.sql
+Run by the student as SYSDBA inside FREEPDB1 on 19 December 2026 (SQL*Plus banner: 03:31:49).
+Real terminal output. Only change: blank lines removed. Nothing else edited.
+-----
+SQL> ALTER SESSION SET CONTAINER = FREEPDB1;
+Session altered.
+SQL> SHOW CON_NAME
+CON_NAME
+------------------------------
+FREEPDB1
+SQL> @/tmp/05_create_monitor_role.sql
+PL/SQL procedure successfully completed.
+CURRENT_PDB
+------------------------------------------------------------------------------------------------------------------------
+FREEPDB1
+Type the PDB name shown above to continue: FREEPDB1
+PL/SQL procedure successfully completed.
+Role created.
+Grant succeeded.
+Grant succeeded.
+Grant succeeded.
+Grant succeeded.
+Grant succeeded.
+Grant succeeded.
+Grant succeeded.
+Grant succeeded.
+Grant succeeded.
+All checks passed.
+PL/SQL procedure successfully completed.
+TABLE_NAME
+------------------------------------------------------------------------------------------------------------------------
+PRIVILEGE
+----------------------------------------
+DBA_OBJECTS
+READ
+DBA_TABLESPACE_USAGE_METRICS
+READ
+DBA_USERS
+READ
+TABLE_NAME
+------------------------------------------------------------------------------------------------------------------------
+PRIVILEGE
+----------------------------------------
+V_$INSTANCE
+READ
+V_$PARAMETER
+READ
+V_$PDBS
+READ
+TABLE_NAME
+------------------------------------------------------------------------------------------------------------------------
+PRIVILEGE
+----------------------------------------
+V_$PROCESS
+READ
+V_$SESSION
+READ
+8 rows selected.
+exit code: 0

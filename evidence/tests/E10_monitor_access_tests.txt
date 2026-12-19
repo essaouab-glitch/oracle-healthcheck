@@ -1,0 +1,10 @@
+E10 - HC_MONITOR tested through the Python modules (one connection, port 1522)
+Run by the student on 19 December 2026, about 03:37. Real terminal output, nothing edited.
+T1 reads a granted view, T2 reads a view that was not granted, T3 tries CREATE TABLE
+directly on the cursor (this bypasses the SELECT-only filter of the module on purpose).
+-----
+T1 granted view readable    : [{'invalid_count': 0}]
+Query failed.
+T2 non-granted view refused : ORA-00942
+T3 CREATE TABLE refused     : ORA-28194
+exit code: 0
