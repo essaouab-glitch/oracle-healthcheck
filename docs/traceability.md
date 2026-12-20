@@ -154,3 +154,18 @@ The architecture figure is drawn as a draft before the code and finalised after 
 | F01 | Software architecture | modules, flows, security | 7 | To do |
 | F02 | Workflow of one run | sequence from the scheduler to the alerts | 7 | To do |
 | F03 | Deployment of the environment (optional) | WSL, Docker container, Oracle, ports | 7, 8 | To do |
+## Evidence update 2026-12-20
+
+| ID | Evidence | Result | Status |
+|---|---|---|---|
+| E26 | Baseline of 10 healthy runs | 80 results OK, 0 false positives, run duration median 218.2 ms | Done |
+| E43 | Scheduler, 3 runs | 186.0, 97.6 and 119.4 ms, stops as designed | Done |
+| E44 | Reproducibility | Same JSON gives identical HTML, equal to the committed sample | Done |
+| E45 | Secret scan on 30 commits | No credential found, real password search gave 0 matches | Done |
+| E46 | Cross-check of IND-01 to IND-05 with SYSDBA queries | Values match | Done |
+| E47 | Clean clone at commit 87214f1 | Install, 376 tests passed, render identical. Screenshots not yet committed. | Done by the author |
+| I1 | Listener stopped | IND-01 CRITICAL, 7 UNKNOWN, exit code 2 | Done |
+| I2 | Invalid object | IND-04 WARNING, exit code 1 | Done |
+| I3 | Locked account | IND-05 CRITICAL, exit code 2 | Done |
+
+IND-02, IND-03, IND-06, IND-07 and IND-08 have no live fault injection. See decisions-log.md D-047 for the ALTER SYSTEM REGISTER deviation.

@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 2026-12-12. Updated at the end of every step.
+Last updated: 2026-12-20. Updated at the end of every step.
 Plan: the six official steps of Project 10 (decision D-031). Requirement details
 are in docs/traceability.md, indicator details and metrics in docs/indicators.md.
 
@@ -119,6 +119,13 @@ Checkpoints (rules, not re-planning):
 - After v1.0: results, discussion, conclusion, abstract, cover page, appendices, slides.
 - The report contains only verified facts. Anything else stays a placeholder.
 
+## Status on 2026-12-20
+
+- Application, 376 automated tests, three incidents (I1, I2, I3) and checks E44 to E46 are done and pushed.
+- E47 (clean clone) is done. Its screenshots are not yet committed.
+- Tag v1.0 is not created.
+- Open: requirements.txt (D-050), professor access to the private repository (D-036).
+
 ## Exact next action
 
-Step 2: commit the SQL scripts, create .env, then the accounts, each with its own approval.
+Commit the updated documentation, then the E47 screenshots, each with its own approval. Then decide on requirements.txt, tag v1.0 and give the professor access.
