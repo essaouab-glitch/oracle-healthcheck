@@ -1,0 +1,22 @@
+// F02 - Execution workflow of one health-check run (Graphviz, dot)
+digraph F02 {
+  graph [rankdir=LR, splines=ortho, nodesep=0.45, ranksep=0.55, pad=0.35, bgcolor="white",
+         fontname="Inter", fontsize=22, labelloc=t, labeljust=l,
+         label=<<B>EXECUTION WORKFLOW - ONE HEALTH-CHECK RUN</B><BR/><BR/>>];
+  node  [shape=box, style="rounded,filled", fillcolor="#EAF0F8", color="#2F5B8A", penwidth=2, fontname="Inter",
+         fontsize=14.5, fontcolor="#12263F", margin="0.2,0.14", width=2.0, height=0.95];
+  edge  [color="#2F5B8A", penwidth=2.2, arrowsize=1.0];
+  s1 [label=<<B>1. Load and validate<BR/>TOML configuration</B>>];
+  s2 [label=<<B>2. Load credential<BR/>without logging it</B>>, fillcolor="#F6F8FB"];
+  s3 [label=<<B>3. Connect to Oracle<BR/>with timeout</B>>];
+  s4 [label=<<B>4. Execute 8 checks<BR/>using fixed SQL</B>>, fillcolor="#F6F8FB"];
+  s5 [label=<<B>5. Classify values<BR/>and build report</B>>];
+  fail [label=<<B>Connection fails</B><BR/><FONT POINT-SIZE="12.5">IND-01 CRITICAL<BR/>7 checks UNKNOWN</FONT>>, fillcolor="#FFF1D6", color="#C28A1A", style="rounded,filled,dashed"];
+  o1 [label=<<B>JSON + HTML files</B>>, fillcolor="#E1F0E3"];
+  o2 [label=<<B>Console alerts + logs</B>>, fillcolor="#FFF1D6"];
+  o3 [label=<<B>Exit code</B><BR/><FONT POINT-SIZE="12.5">0 OK, 1 WARNING,<BR/>2 CRITICAL, 3 UNKNOWN</FONT>>, fillcolor="#F6F8FB"];
+  s1 -> s2 -> s3 -> s4 -> s5;
+  s3 -> fail [style=dashed, color="#C28A1A"];
+  fail -> s5 [style=dashed, color="#C28A1A"];
+  s5 -> o1; s5 -> o2; s5 -> o3;
+}

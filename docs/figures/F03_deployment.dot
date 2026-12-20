@@ -1,0 +1,18 @@
+// F03 - Test deployment environment (Graphviz, dot)
+digraph F03 {
+  graph [rankdir=LR, splines=line, nodesep=0.5, ranksep=2.6, pad=0.35, bgcolor="white", compound=true,
+         fontname="Inter", fontsize=22, labelloc=t, labeljust=l,
+         label=<<B>TEST DEPLOYMENT ENVIRONMENT</B><BR/><BR/>>];
+  node  [shape=box, style="rounded,filled", fillcolor="#EAF0F8", color="#2F5B8A", penwidth=2, fontname="Inter",
+         fontsize=14.5, fontcolor="#12263F", margin="0.3,0.25", width=3.4, height=1.6];
+  edge  [color="#2F5B8A", penwidth=2.4, arrowsize=1.1, fontname="Inter", fontsize=13, fontcolor="#2F5B8A"];
+  subgraph cluster_win {
+    label=<<B>Windows 11 workstation</B>>; fontsize=15; labeljust=c; style="rounded,filled"; fillcolor="#F6F8FB"; color="#2F5B8A"; penwidth=2; margin=28;
+    wsl [label=<<B>WSL 2 - Ubuntu 24.04.3 LTS</B><BR/><FONT POINT-SIZE="12.5">Python 3.12.3<BR/>Git 2.43.0<BR/>Oracle Health Check CLI</FONT>>];
+  }
+  subgraph cluster_dock {
+    label=<<B>Docker Desktop / Linux container</B>>; fontsize=15; labeljust=c; style="rounded,filled"; fillcolor="#F6F8FB"; color="#2F5B8A"; penwidth=2; margin=28;
+    ora [label=<<B>Container: oracle-free</B><BR/><FONT POINT-SIZE="12.5">Oracle AI Database 26ai Free<BR/>Version 23.26.4.0.0<BR/>PDB: FREEPDB1 - service: freepdb1</FONT>>];
+  }
+  wsl -> ora [label=<TCP<BR/>localhost:1522 to 1521<BR/> >];
+}

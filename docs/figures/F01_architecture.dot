@@ -1,0 +1,29 @@
+// F01 - Logical architecture of the Oracle Health Check tool (Graphviz, dot)
+digraph F01 {
+  graph [rankdir=TB, splines=ortho, nodesep=0.6, ranksep=0.55, pad=0.35, bgcolor="white",
+         fontname="Inter", fontsize=22, labelloc=t, labeljust=l,
+         label=<<B>LOGICAL ARCHITECTURE - ORACLE HEALTH CHECK</B><BR/><BR/>>];
+  node  [shape=box, style="rounded,filled", fillcolor="#F6F8FB", color="#2F5B8A", penwidth=2, fontname="Inter",
+         fontsize=15, fontcolor="#12263F", margin="0.25,0.14", width=3.0, height=0.85];
+  edge  [color="#2F5B8A", penwidth=2.2, arrowsize=1.0];
+
+  cli  [label=<<B>Command-line interface</B><BR/><FONT POINT-SIZE="12.5">run / render / configure</FONT>>];
+  cfg  [label=<<B>Configuration loader</B><BR/><FONT POINT-SIZE="12.5">TOML validation</FONT>>];
+  cred [label=<<B>Credential provider</B><BR/><FONT POINT-SIZE="12.5">environment or private .env</FONT>>];
+  sch  [label=<<B>Scheduler</B><BR/><FONT POINT-SIZE="12.5">interval loop / max runs</FONT>>];
+  run  [label=<<B>Run coordinator</B><BR/><FONT POINT-SIZE="12.5">connect, run checks, classify, exit code</FONT>>, fillcolor="#EAF0F8", width=5.0, height=1.0];
+  rep  [label=<<B>JSON + HTML reports</B>>, fillcolor="#E1F0E3"];
+  alr  [label=<<B>Console alerts</B><BR/><FONT POINT-SIZE="12.5">+ structured logs</FONT>>, fillcolor="#FFF1D6"];
+  chk  [label=<<B>Health checks</B><BR/><FONT POINT-SIZE="12.5">8 indicators + 11 SQL files (sql/checks)</FONT>>, width=4.0];
+  dbw  [label=<<B>Database wrapper</B><BR/><FONT POINT-SIZE="12.5">python-oracledb thin mode, SELECT / WITH only</FONT>>, width=4.0];
+  ora  [label=<<B>Oracle AI Database 26ai Free</B><BR/><FONT POINT-SIZE="12.5">container oracle-free, PDB FREEPDB1<BR/>account HC_MONITOR (READ ONLY), role HC_MONITOR_ROLE</FONT>>, fillcolor="#EAF0F8", width=5.4, height=1.0];
+  note [shape=plaintext, style="", fontsize=11.5, fontcolor="#55657A", width=0, height=0, margin="0,0",
+        label="Trust boundary: credentials stay outside the versioned configuration; database writes are blocked by Oracle READ ONLY."];
+
+  {rank=same; cli; cfg; cred; sch}
+  {rank=same; rep; chk; alr}
+  cli -> run; cfg -> run; cred -> run; sch -> run;
+  run -> rep; run -> chk; run -> alr;
+  chk -> dbw; dbw -> ora;
+  ora -> note [style=invis];
+}
