@@ -1,0 +1,31 @@
+flowchart TB
+  subgraph WSL["WSL Ubuntu: Python application"]
+    CLI["__main__.py<br/>run / render / configure"]
+    CFG["config.py<br/>healthcheck.toml"]
+    CRED["credentials.py<br/>environment, then .env 0600"]
+    RUN["runner.py<br/>run_checks, exit_code"]
+    CHK["checks.py<br/>8 indicators, thresholds"]
+    DB["database.py<br/>SELECT-only wrapper"]
+    SQL[("sql/checks/<br/>11 SQL files")]
+    REP["report_html.py<br/>Jinja2, autoescape"]
+    ALR["alerts.py"]
+    SCH["scheduler.py<br/>run_forever"]
+    OUT[("reports/<br/>JSON + HTML")]
+  end
+  subgraph DOCKER["Docker: oracle-free"]
+    LSN["Listener 1521"]
+    PDB[("FREEPDB1<br/>HC_MONITOR_ROLE<br/>READ on 8 SYS views")]
+  end
+  CLI --> CFG
+  CLI --> CRED
+  CLI --> RUN
+  CLI --> SCH
+  SCH --> RUN
+  RUN --> CHK
+  CHK --> SQL
+  CHK --> DB
+  DB -->|"python-oracledb thin"| LSN
+  LSN --> PDB
+  RUN --> OUT
+  OUT --> REP
+  RUN --> ALR

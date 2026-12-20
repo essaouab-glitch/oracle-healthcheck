@@ -151,8 +151,8 @@ The architecture figure is drawn as a draft before the code and finalised after 
 
 | ID | Figure | Purpose | Report section | Status |
 |---|---|---|---|---|
-| F01 | Software architecture | modules, flows, security | 7 | To do |
-| F02 | Workflow of one run | sequence from the scheduler to the alerts | 7 | To do |
+| F01 | Software architecture | modules, flows, security | 7 | Done (docs/figures/F01_architecture.png) |
+| F02 | Workflow of one run | sequence from the scheduler to the alerts | 7 | Done (docs/figures/F02_run_workflow.png) |
 | F03 | Deployment of the environment (optional) | WSL, Docker container, Oracle, ports | 7, 8 | To do |
 ## Evidence update 2026-12-20
 
