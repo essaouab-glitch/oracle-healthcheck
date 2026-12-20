@@ -55,7 +55,7 @@ working conversation. Nothing here comes from the official documents unless said
 | D-047 | Deviation: ALTER SYSTEM REGISTER was run once after the listener incident I1 (see E17). It was not needed and goes against the rule of no ALTER SYSTEM. It is disclosed in the report. | Done (deviation) | to confirm (E17) | Honest record of a deviation from the stated rule |
 | D-048 | No AI section in the README. The AI-use declaration is written in the report, in the student's own words. | Approved | to confirm | Student's choice |
 | D-049 | Working deadline stated by the student: 2026-12-19 at 23:59. The official deadline stays 2026-12-20. | Approved | 2026-12-19 | Margin before the official deadline |
-| D-050 | requirements.txt (5 packages only) should be deleted. pyproject.toml is the single source of dependencies. | Proposed | 2026-12-20 | The file is incomplete and could mislead |
+| D-050 | requirements.txt is kept because the professor asked for it, and completed with the four direct dependencies at the tested versions. pyproject.toml gives the dependency ranges. | Done | 2026-12-20 | The old file had 5 packages and lacked python-dotenv and Jinja2 |
 
 ## Alternatives considered
 

@@ -26,7 +26,7 @@ number their requirements. P = Projects.pdf (Project 10), G = GeneralProjectGuid
 | P6 | Automated JSON and HTML reports | Project 10, Technical Specifications (automated reports) and Architecture (JSON/HTML reports) | reporting/ | same JSON gives the same HTML | E13, E14 | Designed |
 | P7 | Read-only monitoring account where feasible | Project 10, Technical Specifications | HC_MONITOR with READ grants | negative tests | E06, E09, E10 | In progress (scripts written, not executed) |
 | P8 | Chain scheduler, connection, views, rules, reports, alerts, including automatic runs by the scheduler | Project 10, Architecture | whole package, scheduler.py | end-to-end run, scheduler runs | E12, E31 | Designed |
-| P9 | Tools: Python, python-oracledb, Oracle Free, SQL, pytest, Git, Linux | Project 10, Tools | requirements.txt, pyproject.toml | install check | E01 | In progress (oracledb 26.2.0 imported; pytest and Jinja2 not installed) |
+| P9 | Tools: Python, python-oracledb, Oracle Free, SQL, pytest, Git, Linux | Project 10, Tools | requirements.txt, pyproject.toml | install check | E01 | Done (clean-clone install and 376 tests, E47) |
 | P10 | Automated tests, alerts, incident simulation, reliability evaluation | Project 10, Implementation Steps 5 and 6 | tests/, incidents/ | pytest, scenarios, metrics | E16 to E26 | Not started |
 | P11 | Test suite, sample reports, installation guide | Project 10, Deliverables | tests/, samples/, docs/installation.md | files present, clean-clone test | E16, E27 | Not started |
 | P12 | Acceptance criteria | Project 10, Acceptance Criteria | see section C | see section C | see section C | Not started |
